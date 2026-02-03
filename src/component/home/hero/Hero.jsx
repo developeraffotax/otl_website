@@ -10,10 +10,14 @@ const Hero = () => {
         {/* left text */}
         <div className="w-full md:w-2/3 2xl:w-1/2">
           <h1 className="text-3xl md:text-4xl lg:text-5xl 2xl:text-6xl font-bold leading-tight mb-4">
-            <span className="text-custom-bg block">We Provide</span>
-            <span className="text-custom-text block">Accounting</span>
-            <span className="text-custom-bg block">Services to UK</span>
-            <span className="text-custom-bg block">Businesses</span>
+            <span className="text-custom-bg block">We Deliver</span>
+            <span className="text-custom-text block">
+              Professional Accounting
+            </span>
+            <span className="text-custom-bg block">
+              and Tax Services to Businesses across the
+            </span>
+            <span className="text-custom-bg block">UK.</span>
           </h1>
 
           {/* Curved line SVG */}
@@ -24,11 +28,12 @@ const Hero = () => {
           />
 
           <p className="text-gray-600 text-base  leading-relaxed mb-8 w-full">
-            We offer expert Online Taxation services tailored for Individuals,
-            Sole Traders, Limited Companies, Freelancers, Contractors,
-            Partnerships, Landlords, Startups, and Small Businesses. No matter
-            your business size or structure, we have the perfect package for
-            you.
+            Online tax returns for every UK business shape From self-employed
+            and sole traders to limited companies, partnerships, landlords and
+            start-ups, we file fast, claim every allowance and keep you 100%
+            HMRC compliant. Affordable fixed-fee packages, no hidden costs,
+            unlimited support. Grow your business while our UK accountants
+            handle the numbers.
           </p>
           <div className="w-full md:w-1/2 2xl:w-50 text-center">
             <GetStartedNow />
