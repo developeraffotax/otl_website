@@ -9,15 +9,11 @@ const Hero = () => {
       <div className="flex flex-col lg:flex-row items-center justify-between">
         {/* left text */}
         <div className="w-full md:w-2/3 2xl:w-1/2">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl 2xl:text-6xl font-bold leading-tight mb-4">
-            <span className="text-custom-bg block">We Deliver</span>
-            <span className="text-custom-text block">
-              Professional Accounting
-            </span>
-            <span className="text-custom-bg block">
-              and Tax Services to Businesses across the
-            </span>
-            <span className="text-custom-text block">UK.</span>
+          <h1 className="text-custom-bg text-3xl md:text-4xl lg:text-5xl 2xl:text-6xl font-bold leading-tight mb-4">
+            We Deliver
+            <span className="text-custom-text "> Professional Accounting </span>
+            and Tax Services to Businesses across the
+            <span className="text-custom-text "> UK.</span>
           </h1>
 
           {/* Curved line SVG */}
