@@ -17,7 +17,7 @@ const Hero = () => {
             <span className="text-custom-bg block">
               and Tax Services to Businesses across the
             </span>
-            <span className="text-custom-bg block">UK.</span>
+            <span className="text-custom-text block">UK.</span>
           </h1>
 
           {/* Curved line SVG */}
