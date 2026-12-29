@@ -7,9 +7,9 @@ import Cards from "./subComp/Cards";
 
 const Hero = () => {
   return (
-    <div className="relative bg-linear-to-r from-blue-50 via-blue-50 to-transparent px-4 md:px-16 xl:px-44 pt-8 pb-10 md:pt-12 md:pb-14 overflow-hidden ">
-      <div className="flex flex-col lg:flex-row justify-between items-center gap-8 lg:gap-12">
-        <div className="relative flex flex-col gap-6 lg:gap-8 w-full lg:w-1/2 justify-center">
+    <div className="relative bg-linear-to-r from-blue-50 via-blue-50 to-transparent px-4 md:px-16 xl:px-44 pt-8 pb-8 md:pt-10 md:pb-10 overflow-hidden">
+      <div className="flex flex-col lg:flex-row justify-between items-center gap-6 md:gap-8 lg:gap-12">
+        <div className="relative flex flex-col gap-5 md:gap-6 w-full lg:w-1/2 justify-center">
           <div className="flex flex-col">
             <Image src={StarO} alt="" className="mx-6" />
             <Image src={StarB} alt="" />
@@ -40,7 +40,7 @@ const Hero = () => {
           src={aboutUsHero}
           alt="The Online Taxation team"
           priority
-          className="w-full max-w-md h-auto lg:w-[46%] lg:max-w-none rounded-2xl"
+          className="w-full max-w-md h-auto lg:w-[46%] lg:max-w-[630px] rounded-2xl"
         />
       </div>
       <Cards />

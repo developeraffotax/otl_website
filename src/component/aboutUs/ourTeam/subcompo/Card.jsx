@@ -4,7 +4,7 @@ import Image from "next/image";
 const Card = ({ img, position, name }) => {
   return (
     <div className="flex flex-col items-center text-center">
-      <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden mb-4">
+      <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden mb-3">
         <Image
           src={img}
           alt={name}
