@@ -10,7 +10,7 @@ const WhyUsAgain = ({ data }) => {
     <div className="w-full px-4 md:px-16 xl:px-44 py-10 md:py-12 2xl:py-24 bg-custom-bg flex flex-col justify-center items-center text-white gap-3">
       <div className="w-full md:w-7/8 lg:w-5/6 flex flex-col gap-6 md:gap-8 text-center">
         <div className="flex flex-col gap-3 md:gap-6 items-center text-center">
-          <h2 className="text-custom-text text-2xl md:text-3xl 2xl:text-5xl">
+          <h2 className="section-title text-custom-text">
             {section.heading}
           </h2>
           <p>{section.paragraph}</p>

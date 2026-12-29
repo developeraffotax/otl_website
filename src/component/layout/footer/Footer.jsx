@@ -16,10 +16,11 @@ const socials = [
 
 const Footer = () => {
   return (
-    <footer className="bg-custom-bg text-white pt-8 md:pt-0 pb-5 md:pb-8 px-4 md:px-16 xl:px-44">
-      <hr className="hidden md:block mb-3 lg:my-6 2xl:my-12 border-gray-400" />
-      <div className="flex flex-col lg:flex-row items-start justify-between gap-8 lg:gap-12 w-full text-gray-400 mb-6 2xl:mb-12">
-        <div className="flex flex-col gap-6 lg:max-w-md">
+    // The top spacing is padding on the footer itself. A margin on its first child
+    // would collapse through the top edge and show a white strip above the footer.
+    <footer className="bg-custom-bg text-white pt-10 md:pt-12 lg:pt-14 pb-6 md:pb-8 px-4 md:px-16 xl:px-44">
+      <div className="flex flex-col lg:flex-row items-start justify-between gap-8 lg:gap-12 w-full text-gray-400 mb-8 lg:mb-10">
+        <div className="flex flex-col gap-6 lg:max-w-sm xl:max-w-md">
           <div>
             <img
               src={logoligth.src}
@@ -47,7 +48,7 @@ const Footer = () => {
         </div>
 
         {/* Two columns on phones (Support drops under Business Services), three from sm up */}
-        <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8 lg:gap-x-12 w-full lg:w-1/2 text-sm font-medium">
+        <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8 xl:gap-x-12 w-full lg:w-[55%] xl:w-1/2 text-sm font-medium">
           <li className="row-span-2 sm:row-span-1">
             <span className="text-gray-200">Services</span> <Services />
           </li>
@@ -61,8 +62,8 @@ const Footer = () => {
           </li>
         </ul>
       </div>
-      <hr className="mb-4 border-gray-400" />
-      <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 text-sm text-gray-100">
+      <hr className="mb-5 border-white/20" />
+      <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 text-sm text-gray-300">
         <span>© {new Date().getFullYear()} Online Taxation Ltd. All rights reserved.</span>
         <span className="flex gap-4">
           <span>Terms and Conditions</span>

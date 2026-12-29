@@ -1,9 +1,9 @@
 import Cards from "./Card/Cards";
 const Help = () => {
   return (
-    <div className="w-full px-4 md:px-16 xl:px-44 py-10 md:py-12 z-50 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center text-center align-middle">
+    <div className="w-full px-4 md:px-16 xl:px-44 py-10 md:py-14 z-50 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center text-center align-middle">
       <div className="w-full md:w-2/3 text-center mx-auto">
-        <h2 className="font-bold text-2xl md:text-3xl lg:text-4xl 2xl:text-6xl text-center mb-3">
+        <h2 className="section-title text-custom-bg text-center mb-3">
           Who we <span className="text-custom-text">Help</span>
         </h2>
         <p className="text-gray-600 text-base md:text-lg leading-relaxed">

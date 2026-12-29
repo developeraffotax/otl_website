@@ -81,7 +81,7 @@ On the server (`src/lib/mail/`):
 - `forms.js` defines each form: its fields, limits, email subject and success message. `validateSubmission` is the real validation. The client rules only exist for quick feedback, so a new field or option has to be added in both places. Select values are checked against `src/lib/formOptions.js`, which the client forms import too.
 - `handleEnquiry.js` is the shared handler: body size cap, honeypot (answers 200 without sending), validation (400 with `errors`), a limit of 5 sends per 10 minutes per IP address held in memory (429), then render and send. A send failure is logged as `[enquiry:<form>] ...` with the real reason and answered with a generic 502.
 - `gmail.js` exchanges the refresh token for an access token (cached until it expires), builds the MIME message with `MailComposer` from nodemailer and posts it to the Gmail API with `fetch`. nodemailer only builds the message, it does not send it. The visitor's address goes in `Reply-To`.
-- `src/emails/EnquiryEmail.jsx` is the React Email template (the `react-email` package, not the deprecated `@react-email/components`). `renderEnquiryEmail` returns the HTML and a hand-written plain-text version.
+- `src/emails/EnquiryEmail.jsx` is the React Email template (the `react-email` package, not the deprecated `@react-email/components`). `renderEnquiryEmail` returns the HTML and a hand-written plain-text version. The email uses Inter too: an `@font-face` in its `<Head>` for mail apps that load web fonts, and a font list that falls back to the device's own UI font for Gmail and Outlook, which do not.
 
 To add a form: add an entry to `FORMS`, a one-line `route.js`, and a client form that calls `submitEnquiry`.
 
@@ -102,7 +102,12 @@ The navbar is a client component and imports `servicePgData`, so that whole file
 - The Splide arrow and track overrides are global rules in `globals.css`. The track rule sets vertical padding only, because Splide sets the horizontal padding itself (the next-card peek on phones).
 - Tailwind v4 no longer gives buttons `cursor: pointer`, so `globals.css` restores it for enabled buttons.
 - Form inputs use `text-base` on phones (`inputClass` in `formKit.jsx`). Anything smaller than 16px makes iOS Safari zoom the page when the field is focused.
-- Each page has one `h1` (its hero). Section headings are `h2`.
+- Each page has one `h1` (its hero). Section headings are `h2`. The navbar mega-menu title is a `p` for that reason, since the menu is on every page.
+- The font is Inter, loaded with `next/font/google` in `layout.js` (self-hosted at build time) and exposed as `--font-inter`, which `--font-sans` and `body` in `globals.css` use.
+- Headings share two utilities defined in `globals.css`: `page-title` for the `h1` of the index pages and `section-title` for section `h2`s (and the smaller `h1` of the detail pages). They set size, weight and tracking only, so add the colour next to them: `text-custom-bg` on light sections, `text-white` on dark ones, `text-custom-text` for red.
+- Sections are spaced with their own vertical padding, about `py-10 md:py-14`. Two sections with the same background sit next to each other, so a large padding on both shows up as an empty band.
+- The footer's top spacing is padding on the `<footer>` itself. A margin on its first child collapses through the top edge and shows as a white strip above the footer.
+- The pricing cards are a three-column grid from `lg`. The "Most Popular" banner on the middle card has a same-height spacer on the other two, so all three card bodies start on one line.
 
 ### Assets
 
@@ -113,6 +118,7 @@ Images are SVG or PNG files statically imported from `src/assets/`, which mirror
 - `@/*` maps to `src/*` (`jsconfig.json`).
 - React Compiler is enabled (`reactCompiler: true`), so manual `useMemo` and `useCallback` are unnecessary.
 - In `home/pricing/subComponent/pricingconstants.js` the names are inverted: `monthlyPrice` and `annualPrice` are the prices charged, and `discountedMonthlyPrice` and `discountedAnnualPrice` are the struck-through original prices. Feature lists are cumulative by plan index.
-- Still placeholders or inconsistent: the address in `shared/button/Email.jsx` (`youremail@gmail.com`), the contact details (the home and About info cards show a different email and phone number from the Contact page cards), the footer social icons and the Terms and Privacy links (none of them link anywhere).
+- The firm's public email address is `CONTACT_EMAIL` in `src/lib/contact.js`. The "Email Us" button, the home and About info cards, the Contact page card and the mega-menu footer all read it from there. It is separate from `OTL_MAIL_TO`, which is where form enquiries are delivered.
+- Still placeholders or inconsistent: the phone numbers (the home and About info cards show a different number from the Contact page card, and the mega-menu footer shows `1234 5678 90`), the footer social icons and the Terms and Privacy links (none of them link anywhere).
 - `tempData/*.js` was pasted from a document and contains non-breaking spaces. Inside a heading they stop the text wrapping on phones, so replace them with normal spaces when adding copy.
 - `@headlessui/react` is installed but not imported anywhere.

@@ -262,7 +262,7 @@ const Data = [
       "Whether you need online bookkeeping, double-entry accounting, or are searching for bookkeepers near me, our tailored solutions make financial management simple and error-free. We provide clear monthly reports, practical advice, and proactive support to help your business stay on track and maximise efficiency.",
     image: onehero,
     stepbystep: {
-      heading: "Why Choose Us for ",
+      heading: "Why Choose Us for ",
       highlightedHeading: "Bookkeeping Services",
       headingAgain: " ",
 
@@ -618,7 +618,7 @@ const Data = [
     paragraph2: "",
     image: fourhero,
     stepbystep: {
-      heading: "When Should You ",
+      heading: "When Should You ",
       highlightedHeading: "Register for VAT",
       headingAgain: " Online?",
       description:
@@ -640,7 +640,7 @@ const Data = [
     },
     introSection: {
       heading: "Benefits of Choosing Us for ",
-      highlightedSection: " VAt Service",
+      highlightedSection: " VAT Service",
       headingagain: "",
       Cards: [
         {
@@ -686,7 +686,7 @@ const Data = [
           "Once your application is approved, HMRC will send your VAT registration certificate with your unique VAT number.",
       },
       {
-        heading: "Why is the VAt registration number take so long? ",
+        heading: "Why is the VAT registration number take so long? ",
         description:
           "HMRC processes applications in order received, and verification checks can take 4-6 weeks or longer during busy periods.",
       },
@@ -976,7 +976,7 @@ const Data = [
       ],
     },
     introSection: {
-      heading: "Who Needs to File a",
+      heading: "Who Needs to File a",
       highlightedSection: "Self Assessment",
       headingagain: "Tax Return?",
       Cards: [
@@ -1218,7 +1218,7 @@ const Data = [
     },
     whyUsSection: [
       {
-        heading: "Maximise Savings with Professional Tax Planning",
+        heading: "Maximise Savings with Professional Tax Planning",
         highlightedHeading: "",
         headingAfter: "",
         paragraph:
@@ -1234,13 +1234,13 @@ const Data = [
           },
           {
             img: Subtract,
-            heading: "Handling of Director’s Loan Tax (S455) :",
+            heading: "Handling of Director’s Loan Tax (S455) :",
             point:
               " Expert management of complex tax areas to ensure compliance.",
           },
           {
             img: Subtract,
-            heading: "Capital Allowances & R&D Tax Credits :",
+            heading: "Capital Allowances & R&D Tax Credits :",
             point:
               " Maximising reliefs for business investments and research & development",
           },
@@ -1250,7 +1250,7 @@ const Data = [
     ],
     whyUsSectionTwo: [
       {
-        heading: "Penalties for Late CT600 Filing",
+        heading: "Penalties for Late CT600 Filing",
         highlightedHeading: "",
         headingAfter: "",
         paragraph:
@@ -1380,7 +1380,7 @@ const Data = [
           },
           {
             img: Subtract,
-            heading: "No Hidden Costs :",
+            heading: "No Hidden Costs :",
             point:
               " We believe in complete transparency. Our annual accounts services use a fixed pricing model—what we quote is what you pay, with no hidden fees",
           },

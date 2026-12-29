@@ -9,15 +9,15 @@ function PricingToggle() {
   const [isAnnual, setIsAnnual] = useState(false);
 
   return (
-    <div className="flex flex-col items-center pt-6 md:py-8 bg-custom-bg text-white">
+    <div className="flex w-full flex-col items-center pt-6 md:pt-8 bg-custom-bg text-white">
       {/* Billing Toggle */}
       <BillingToggle isAnnual={isAnnual} onToggle={setIsAnnual} />
 
       {/* Highlights */}
       <HighlightsList highlights={HIGHLIGHTS} />
 
-      {/* Pricing Cards */}
-      <div className="flex flex-wrap justify-evenly gap-6 items-stretch">
+      {/* Pricing Cards: stacked up to tablets, three equal columns from lg */}
+      <div className="grid w-full max-w-6xl grid-cols-1 justify-items-center gap-6 lg:grid-cols-3 lg:items-stretch lg:gap-5 xl:gap-8">
         {PLANS.map((plan, index) => (
           <PricingCard
             key={index}

@@ -5,6 +5,7 @@ import gmailRec from "@/assets/contactUs/contactUsHero/gmailRec.svg";
 import phone from "@/assets/contactUs/contactUsHero/phone.svg";
 import phoneRec from "@/assets/contactUs/contactUsHero/phoneRec.svg";
 import Card from "./Card";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const data = [
   {
@@ -21,7 +22,7 @@ const data = [
     icon: gmail,
     heading: "Email:",
     description: "We are here to help you",
-    detail: "admin@onlineukaccountant.co.uk",
+    detail: CONTACT_EMAIL,
   },
   {
     key: 3,

@@ -15,7 +15,7 @@ const Panelty = ({ data }) => {
   } = data;
   return (
     <div className="flex flex-col w-full px-4 md:px-16 xl:px-44 py-8 z-50 gap-4 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center justify-between">
-      <h2 className="text-center text-custom-text text-2xl md:text-3xl 2xl:text-4xl ">
+      <h2 className="section-title text-center text-custom-text">
         {heading}
       </h2>
       <p className="text-lg md:text-3xl leading-relaxed md:leading-normal text-center md:px-9 2xl:w-3/4">

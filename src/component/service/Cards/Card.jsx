@@ -4,7 +4,7 @@ import Link from "next/link";
 const Card = ({ img, heading, description, slug }) => {
   return (
     <Link href={`/Services/${slug}`} className="block h-full">
-      <div className="bg-white border rounded-2xl border-gray-300 shadow-md p-5 md:p-6 hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center h-full">
+      <div className="bg-white border rounded-2xl border-gray-300 shadow-md p-5 xl:p-6 hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center h-full">
         <div className="w-14 h-14 md:w-16 md:h-16 mb-3 md:mb-4 relative">
           <Image src={img} alt="" fill sizes="64px" className="object-contain" />
         </div>

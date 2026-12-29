@@ -12,7 +12,7 @@ const StepByStep = ({ data }) => {
     <section className="px-4 md:px-16 xl:px-44 py-10 md:py-20 bg-custom-bg">
       <div className="container mx-auto flex flex-col items-center">
         {/* Heading */}
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 text-white">
+        <h2 className="section-title text-center mb-4 text-white">
           {heading}{" "}
           <span className="text-custom-text">{highlightedHeading}</span>{" "}
           {headingAgain}

@@ -7,7 +7,7 @@ const Partnership = () => {
       {/* Header Section */}
       <div className="bg-custom-bg rounded-2xl shadow-lg">
         <div className="text-center text-white pt-8 md:pt-12 pb-4 md:pb-8 px-5 md:px-6">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 md:mb-6">
+          <h2 className="section-title mb-4 md:mb-6">
             Our Partnerships
           </h2>
           <p className="text-sm md:text-base lg:text-lg leading-relaxed max-w-4xl mx-auto opacity-90">

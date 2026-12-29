@@ -5,11 +5,11 @@ import Card from "./subComponent/Card";
 
 const Hero = () => {
   return (
-    <div className="relative bg-linear-to-r from-blue-50 via-blue-50 to-transparent px-4 md:px-16 xl:px-44 py-6 md:py-12 2xl:min-h-screen flex justify-center flex-col overflow-hidden">
+    <div className="relative bg-linear-to-r from-blue-50 via-blue-50 to-transparent px-4 md:px-16 xl:px-44 pt-8 pb-10 md:pt-12 md:pb-14 lg:pt-14 lg:pb-16 flex justify-center flex-col overflow-hidden">
       <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10">
         {/* left text */}
         <div className="w-full md:w-2/3 lg:w-1/2">
-          <h1 className="text-custom-bg text-3xl md:text-4xl lg:text-5xl 2xl:text-6xl font-bold leading-tight mb-4">
+          <h1 className="text-custom-bg text-3xl md:text-4xl xl:text-5xl 2xl:text-6xl font-bold tracking-tight leading-tight mb-4">
             We Deliver
             <span className="text-custom-text "> Professional Accounting </span>
             and Tax Services to Businesses across the
@@ -22,10 +22,10 @@ const Hero = () => {
             width={curveLine.width}
             height={curveLine.height}
             alt=""
-            className="my-2 md:my-4 lg:my-6 xl:my-8 2xl:my-10 w-5/6 h-auto"
+            className="my-3 md:my-5 w-2/3 h-auto"
           />
 
-          <p className="text-gray-600 text-base leading-relaxed md:mb-8 w-full">
+          <p className="text-gray-600 text-base md:text-lg leading-relaxed md:mb-8 w-full">
             Online tax returns for every UK business shape From self-employed
             and sole traders to limited companies, partnerships, landlords and
             start-ups, we file fast, claim every allowance and keep you 100%

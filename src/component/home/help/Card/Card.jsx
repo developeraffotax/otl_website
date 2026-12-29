@@ -6,7 +6,7 @@ const Card = ({ slug, img, heading, description }) => {
     <div
       className="relative
   bg-white
-  rounded-lg
+  rounded-2xl
   shadow-md
   p-6
   hover:shadow-lg
@@ -23,13 +23,13 @@ const Card = ({ slug, img, heading, description }) => {
   before:w-1
   before:h-[83.33%]
   before:bg-custom-bg
-  before:rounded-r-lg"
+  before:rounded-r-full"
     >
       <div className="flex flex-col items-center text-center h-full">
         <div className="mb-4">
           <Image src={img} alt="" width={80} height={80} />
         </div>
-        <h3 className="text-xl font-semibold text-gray-800 mb-3">{heading}</h3>
+        <h3 className="text-xl font-semibold text-custom-bg mb-3">{heading}</h3>
         <p className="text-gray-600 text-sm leading-relaxed mb-4">{description}</p>
         <Link
           href={`/WhoWeHelp/${slug}`}

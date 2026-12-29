@@ -4,15 +4,16 @@ import LinkdinIcon from "@/assets/layout/lindin.svg";
 import instagram from "@/assets/layout/instagram.svg";
 import facebook from "@/assets/layout/facebook.svg";
 import whatsapp from "@/assets/layout/whatsapp.svg";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const Footer = () => {
   return (
     <div className="flex flex-col md:flex-row justify-between items-center gap-6">
       <div className="flex flex-wrap justify-center md:justify-start gap-6 font-semibold text-gray-700">
         <p className="">Get in Touch : </p>
-        <p className="hover:text-blue-500 cursor-pointer">
-          Info@onlineTaxation.com
-        </p>
+        <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-custom-text">
+          {CONTACT_EMAIL}
+        </a>
         <p>1234 5678 90</p>
       </div>
 

@@ -7,7 +7,7 @@ const Hero = ({ data }) => {
       <div className="container mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16">
         {/* left text: w-full keeps it inside the screen when the row stacks on phones */}
         <div className="w-full lg:flex-1 max-w-xl">
-          <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight mb-4 md:mb-6 text-custom-text text-center md:text-start">
+          <h1 className="section-title mb-4 md:mb-6 text-custom-text text-center md:text-start">
             {data.title}
           </h1>
 

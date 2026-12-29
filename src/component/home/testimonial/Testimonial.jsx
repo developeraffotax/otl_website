@@ -3,14 +3,14 @@ import GetStarted from "@/component/shared/form/GetStarted";
 
 const Testimonial = () => {
   return (
-    <div className="w-full px-4 md:px-16 xl:px-44 pt-4 pb-10 md:py-12 2xl:pb-24 z-50 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center justify-evenly">
-      <div className="flex flex-row items-center w-full gap-4 text-gray-400 pb-5 md:pb-9 2xl:pb-12">
+    <div className="w-full px-4 md:px-16 xl:px-44 pt-4 pb-12 md:pt-6 md:pb-20 z-50 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center justify-evenly">
+      <div className="flex flex-row items-center w-full gap-4 text-gray-400 pb-6 md:pb-10">
         <p className="whitespace-nowrap">Testimonial:</p>
         <hr className="grow border-t border-gray-300" />
       </div>
-      <div className="flex flex-col md:flex-row justify-between gap-10 md:gap-8">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-10 md:gap-8">
         <div className="w-full md:w-1/2">
-          <h2 className="text-custom-bg text-2xl mb-4 md:mb-12 2xl:mb-18 md:text-3xl lg:text-4xl 2xl:text-6xl font-bold text-center md:text-start">
+          <h2 className="section-title text-custom-bg mb-4 md:mb-8 text-center md:text-start">
             What People are Saying About us
           </h2>
           <Cards />

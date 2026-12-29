@@ -23,7 +23,17 @@ const RED = "#CE4B55";
 const INK = "#1B2B3F";
 const MUTED = "#5F6F84";
 const LINE = "#E3E9F1";
-const FONT = "Arial, Helvetica, sans-serif";
+
+// Inter, the same font as the website. Mail apps that load web fonts (Apple Mail, iOS Mail)
+// show Inter itself. Gmail and Outlook do not load web fonts, so the rest of the list picks
+// the closest font already on the reader's device instead of dropping straight to Arial.
+const FONT = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif";
+// Google Fonts' Inter (latin, all weights in one file). `mso-font-alt` stops old Outlook
+// from falling back to Times New Roman when it meets a web font.
+const INTER_FILE = "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2";
+const FONT_FACE_CSS = `@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;mso-font-alt:'Arial';src:url(${INTER_FILE}) format('woff2');}`;
+// Kept in a second <style> block, so a mail app that throws away the block above still gets it.
+const FONT_RULE_CSS = `body,table,td,th,p,a,span,h1,h2,h3{font-family:${FONT};}`;
 
 const styles = {
   body: { margin: 0, padding: "24px 12px", backgroundColor: "#EDF2F8", fontFamily: FONT },
@@ -104,7 +114,11 @@ export default function EnquiryEmail({
 
   return (
     <Html lang="en">
-      <Head />
+      <Head>
+        {/* Both strings are constants from this file, with no visitor input in them. */}
+        <style dangerouslySetInnerHTML={{ __html: FONT_FACE_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: FONT_RULE_CSS }} />
+      </Head>
       <Preview>{summary}</Preview>
       <Body style={styles.body}>
         <Container style={styles.container}>

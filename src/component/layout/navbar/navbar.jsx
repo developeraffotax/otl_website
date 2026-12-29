@@ -43,10 +43,10 @@ const Navbar = () => {
   };
 
   const desktopLinkClass = (href) =>
-    `px-2 py-2 text-center border-b-2 transition-colors ${
+    `px-2 py-1.5 text-[15px] text-center border-b-2 transition-colors ${
       isActive(href)
         ? "text-custom-text font-medium border-custom-text"
-        : "text-gray-500 font-light border-transparent hover:text-custom-bg"
+        : "text-gray-600 border-transparent hover:text-custom-bg"
     }`;
 
   const mobileLinkClass = (href) =>
@@ -59,10 +59,10 @@ const Navbar = () => {
   return (
     <>
       {/* Desktop Navbar */}
-      <div className="w-full px-4 md:px-16 xl:px-44 py-4 lg:py-8 z-50 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center justify-between hidden lg:flex sticky top-0 border-b border-b-gray-300">
+      <div className="w-full px-4 md:px-16 xl:px-44 py-3 z-50 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center justify-between hidden lg:flex sticky top-0 border-b border-b-gray-200">
         <div className="flex-1">
           <Link href="/" className="navbar-logo cursor-pointer inline-block">
-            <Logo className="h-9 w-auto xl:h-10" />
+            <Logo className="h-8 w-auto xl:h-9" />
           </Link>
         </div>
 
@@ -92,15 +92,15 @@ const Navbar = () => {
 
         <div className="flex-1 flex justify-end items-center gap-2">
           <Email />
-          <ContactUsBtn className="cursor-pointer whitespace-nowrap bg-custom-bg hover:opacity-90 text-white px-5 xl:px-8 py-2.5 rounded-lg font-medium transition-all duration-200 shadow-md active:scale-95" />
+          <ContactUsBtn className="cursor-pointer whitespace-nowrap bg-custom-bg hover:opacity-90 border border-custom-bg text-white px-5 xl:px-7 py-2 rounded-lg font-medium transition-all duration-200 shadow-sm active:scale-95" />
         </div>
       </div>
 
       {/* Mobile & Tablet Navbar */}
       <div className="sticky top-0 z-50 w-full lg:hidden">
-        <div className="w-full px-4 md:px-8 py-3 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center justify-between flex border-b border-b-gray-300">
+        <div className="w-full px-4 md:px-8 py-1.5 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center justify-between flex border-b border-b-gray-200">
           <Link href="/" className="navbar-logo cursor-pointer" onClick={closeMenuPanel}>
-            <Logo className="h-8 w-auto sm:h-9" />
+            <Logo className="h-7 w-auto sm:h-8" />
           </Link>
           <button
             type="button"

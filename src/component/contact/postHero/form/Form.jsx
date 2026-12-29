@@ -32,7 +32,7 @@ const Formy = () => {
         <Image src={formImg} alt="" className="w-full h-full object-cover" />
       </div>
       <div className="flex flex-col w-full md:w-1/2 p-5 sm:p-6 md:p-8">
-        <h2 className="text-2xl md:text-3xl font-bold mb-1 text-gray-900">Message Us</h2>
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-1 text-custom-bg">Message Us</h2>
         <p className="mb-6 text-gray-600 text-sm">We&apos;ll get back to you within 24 hours.</p>
 
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative space-y-4">

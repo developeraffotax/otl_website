@@ -2,12 +2,13 @@ import gmail from "@/assets/home/info/gmail.svg";
 import phone from "@/assets/home/info/phone.svg";
 import whatsapp from "@/assets/home/info/whatsapp.svg";
 import Card from "./Card";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const data = [
   {
     img: gmail.src,
     name: "Gmail",
-    description: "info@onlinetaxation.com",
+    description: CONTACT_EMAIL,
   },
   {
     img: whatsapp.src,

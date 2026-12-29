@@ -16,7 +16,7 @@ const Introduction = ({ data }) => {
     <section className="px-4 md:px-16 xl:px-44 py-10 md:py-20 bg-linear-to-r from-blue-50 via-blue-50 to-white">
       <div className="container mx-auto flex flex-col items-center justify-center content-center">
         {/* Heading */}
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-8 md:mb-12 text-custom-bg">
+        <h2 className="section-title text-center mb-8 md:mb-12 text-custom-bg">
           {heading}{" "}
           <span className=" text-custom-text">{highlightedSection}</span>{" "}
           {headingagain}

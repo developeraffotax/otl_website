@@ -7,7 +7,7 @@ const Hero = () => {
     <div className="w-full px-4 md:px-16 xl:px-44 py-8 md:py-12 z-50 bg-linear-to-r from-blue-50 via-blue-50 to-white flex flex-col justify-center items-center">
       <div className="w-full md:w-2/3 text-center mb-8 md:mb-12 flex flex-col justify-center items-center">
         <Image src={contactUsLogo} alt="" priority />
-        <h1 className="bg-linear-to-r from-custom-text to-custom-bg bg-clip-text text-transparent text-3xl md:text-4xl font-extrabold mb-3 md:mb-4">
+        <h1 className="bg-linear-to-r from-custom-text to-custom-bg bg-clip-text text-transparent page-title pb-1 mb-2 md:mb-3">
           Contact our friendly Team
         </h1>
         <p className="text-gray-600 text-base md:text-lg leading-relaxed">

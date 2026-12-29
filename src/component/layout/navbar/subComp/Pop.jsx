@@ -58,9 +58,10 @@ const Pop = ({ data }) => {
             className="rounded-2xl object-contain"
           />
 
-          <h1 className="text-3xl font-bold text-gray-900 mb-6">
+          {/* Not an h1: this menu is on every page, and each page has its own h1 */}
+          <p className="text-2xl font-bold tracking-tight text-custom-bg mb-4">
             {currentData.title}
-          </h1>
+          </p>
           <p className="text-gray-600 leading-7 text-lg">
             {currentData.paragraph1}
           </p>

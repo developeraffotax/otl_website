@@ -71,7 +71,7 @@ const data = [
 ];
 const Cards = () => {
   return (
-    <section className="pt-6 md:py-16 bg-transparent overflow-hidden">
+    <section className="pt-6 md:pt-10 bg-transparent overflow-hidden">
       {/* No side padding on phones: the section already has a gutter and the next card peeks in */}
       <div className="mx-auto md:px-10 lg:px-16">
         <Splide

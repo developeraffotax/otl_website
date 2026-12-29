@@ -7,13 +7,13 @@ import Cards from "./subComp/Cards";
 
 const Hero = () => {
   return (
-    <div className="relative bg-linear-to-r from-blue-50 via-blue-50 to-transparent px-4 md:px-16 xl:px-44 py-6 md:py-12 overflow-hidden ">
-      <div className="flex flex-col lg:flex-row justify-between items-center lg:items-start gap-6 lg:gap-10">
-        <div className="relative flex flex-col gap-6 lg:gap-16 w-full xl:w-1/2 justify-center">
+    <div className="relative bg-linear-to-r from-blue-50 via-blue-50 to-transparent px-4 md:px-16 xl:px-44 pt-8 pb-10 md:pt-12 md:pb-14 overflow-hidden ">
+      <div className="flex flex-col lg:flex-row justify-between items-center gap-8 lg:gap-12">
+        <div className="relative flex flex-col gap-6 lg:gap-8 w-full lg:w-1/2 justify-center">
           <div className="flex flex-col">
             <Image src={StarO} alt="" className="mx-6" />
             <Image src={StarB} alt="" />
-            <h1 className="text-3xl md:text-4xl font-extrabold mb-4">
+            <h1 className="page-title text-custom-bg mb-4">
               About Us
             </h1>
             <p className="text-gray-600 text-base md:text-lg leading-relaxed">
@@ -26,12 +26,12 @@ const Hero = () => {
               bookkeeping, minus the clouds.
             </p>
           </div>
-          <div className="border border-gray-300 p-5 md:p-6 w-full xl:w-1/2 bg-white shadow rounded-lg">
+          <div className="border border-gray-200 p-5 md:p-6 w-full sm:w-fit bg-white shadow-sm rounded-xl">
             <div className="flex flex-row items-center gap-2 mb-2">
               <Image src={Frame} alt="" />
-              <h2 className="text-lg leading-relaxed">HMRC Authorised</h2>
+              <h2 className="text-lg font-semibold text-custom-bg leading-relaxed">HMRC Authorised</h2>
             </div>
-            <p className="text-sm leading-relaxed ">
+            <p className="text-sm text-gray-600 leading-relaxed">
               Authorised by HMRC & Companies House
             </p>
           </div>
@@ -40,7 +40,7 @@ const Hero = () => {
           src={aboutUsHero}
           alt="The Online Taxation team"
           priority
-          className="w-full max-w-md h-auto lg:w-auto lg:max-w-full"
+          className="w-full max-w-md h-auto lg:w-[46%] lg:max-w-none rounded-2xl"
         />
       </div>
       <Cards />
