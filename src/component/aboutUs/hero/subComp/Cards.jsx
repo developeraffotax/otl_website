@@ -1,4 +1,3 @@
-import React from "react";
 import Card from "./Card";
 
 const data = [
@@ -19,17 +18,14 @@ const data = [
   },
 ];
 
+// One navy band with the three figures side by side on every screen size.
 const Cards = () => {
   return (
-    <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6 justify-items-center mt-6 md:mt-8 lg:mt-10">
+    <dl className="mt-10 md:mt-12 grid grid-cols-3 divide-x divide-white/15 rounded-2xl bg-custom-bg py-5 md:py-7 text-center text-white shadow-lg">
       {data.map((item) => (
-        <Card
-          key={item.key}
-          specifications={item.specifications}
-          description={item.description}
-        />
+        <Card key={item.key} specifications={item.specifications} description={item.description} />
       ))}
-    </div>
+    </dl>
   );
 };
 

@@ -7,44 +7,52 @@ import Cards from "./subComp/Cards";
 
 const Hero = () => {
   return (
-    <div className="relative bg-linear-to-r from-blue-50 via-blue-50 to-transparent px-4 md:px-16 xl:px-44 pt-8 pb-8 md:pt-10 md:pb-10 overflow-hidden">
-      <div className="flex flex-col lg:flex-row justify-between items-center gap-6 md:gap-8 lg:gap-12">
-        <div className="relative flex flex-col gap-5 md:gap-6 w-full lg:w-1/2 justify-center">
-          <div className="flex flex-col">
+    <section className="relative overflow-hidden bg-linear-to-r from-blue-50 via-blue-50 to-white px-4 md:px-16 xl:px-44 pt-8 pb-6 md:pt-12 md:pb-8">
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.82fr)] lg:gap-16">
+        <div>
+          <div aria-hidden="true" className="mb-1 flex flex-col">
             <Image src={StarO} alt="" className="mx-6" />
             <Image src={StarB} alt="" />
-            <h1 className="page-title text-custom-bg mb-4">
-              About Us
-            </h1>
-            <p className="text-gray-600 text-base md:text-lg leading-relaxed">
-              We plug your sales, bills and receipts into Xero or QuickBooks,
-              hit save, and hand you tidy, up-to-the-minute numbers you can
-              actually use. No more Sunday-night receipt hunts or HMRC
-              headaches—just automated, compliant books and friendly advice when
-              you need it. From start-ups to six-figure crews, we tailor every
-              click so you stay in control and cash-confident. Cloud
-              bookkeeping, minus the clouds.
-            </p>
           </div>
-          <div className="border border-gray-200 p-5 md:p-6 w-full sm:w-fit bg-white shadow-sm rounded-xl">
-            <div className="flex flex-row items-center gap-2 mb-2">
-              <Image src={Frame} alt="" />
-              <h2 className="text-lg font-semibold text-custom-bg leading-relaxed">HMRC Authorised</h2>
+          <h1 className="page-title text-custom-bg">
+            About <span className="text-custom-text">Us</span>
+          </h1>
+          <p className="mt-4 text-gray-600 text-base md:text-lg leading-relaxed">
+            We plug your sales, bills and receipts into Xero or QuickBooks,
+            hit save, and hand you tidy, up-to-the-minute numbers you can
+            actually use. No more Sunday-night receipt hunts or HMRC
+            headaches—just automated, compliant books and friendly advice when
+            you need it. From start-ups to six-figure crews, we tailor every
+            click so you stay in control and cash-confident. Cloud
+            bookkeeping, minus the clouds.
+          </p>
+
+          <div className="mt-6 inline-flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 pr-6 shadow-sm">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50">
+              <Image src={Frame} alt="" className="h-7 w-auto" />
+            </span>
+            <div>
+              <p className="font-semibold text-custom-bg">HMRC Authorised</p>
+              <p className="text-sm text-gray-600">Authorised by HMRC & Companies House</p>
             </div>
-            <p className="text-sm text-gray-600 leading-relaxed">
-              Authorised by HMRC & Companies House
-            </p>
           </div>
         </div>
-        <Image
-          src={aboutUsHero}
-          alt="The Online Taxation team"
-          priority
-          className="w-full max-w-md h-auto lg:w-[46%] lg:max-w-[630px] rounded-2xl"
-        />
+
+        {/* The photo sits on two offset blocks, the same idea as the Vision and Mission pictures */}
+        <div className="relative mx-auto w-full max-w-md lg:mr-0 lg:max-w-[34rem]">
+          <span aria-hidden="true" className="absolute -bottom-3 -right-3 h-2/3 w-2/3 rounded-3xl bg-custom-bg md:-bottom-4 md:-right-4" />
+          <span aria-hidden="true" className="absolute -left-3 -top-3 h-24 w-24 rounded-2xl bg-custom-text md:-left-4 md:-top-4 md:h-28 md:w-28" />
+          <Image
+            src={aboutUsHero}
+            alt="The Online Taxation team"
+            priority
+            className="relative h-auto w-full rounded-3xl shadow-xl"
+          />
+        </div>
       </div>
+
       <Cards />
-    </div>
+    </section>
   );
 };
 

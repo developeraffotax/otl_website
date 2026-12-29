@@ -1,16 +1,14 @@
 import Hero from "@/component/aboutUs/hero/Hero";
-import Mission from "@/component/aboutUs/mission/Mission";
+import VisionMission from "@/component/aboutUs/visionMission/VisionMission";
 import Info from "@/component/home/information/Info";
-import Value from "@/component/aboutUs/value/Value";
 import OurTeam from "@/component/aboutUs/ourTeam/OurTeam";
 import Partnership from "@/component/aboutUs/partnership/Partnership";
 
-export default function ContactPage() {
+export default function AboutPage() {
   return (
     <>
       <Hero />
-      <Value />
-      <Mission />
+      <VisionMission />
       <Partnership />
       <OurTeam />
       <Info />
