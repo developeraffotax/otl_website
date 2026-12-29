@@ -9,7 +9,7 @@ function PricingToggle() {
   const [isAnnual, setIsAnnual] = useState(false);
 
   return (
-    <div className="flex flex-col items-center py-8 bg-custom-bg text-white">
+    <div className="flex flex-col items-center pt-6 md:py-8 bg-custom-bg text-white">
       {/* Billing Toggle */}
       <BillingToggle isAnnual={isAnnual} onToggle={setIsAnnual} />
 

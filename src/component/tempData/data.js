@@ -262,7 +262,7 @@ const Data = [
       {
         heading: "How Much Do Freelance Accountants Charge?",
         description:
-          "Limited company accounting involves several financial duties, including preparing year-end accounts and submitting your business’ expenses and in You don’t have to pay hundreds of pounds a month for a great accountant. Our expert accountants for small businesses and freelancers charge a fixed monthly fee, with no hidden costs. Your exact monthly fee depends on the services you opt for when you get your free quote. If you’ve been a online Taxation customer for a full year, there won’t be an extra charge for your annual accounts.",
+          "Limited company accounting involves several financial duties, including preparing year-end accounts and submitting your business’ expenses and in You don’t have to pay hundreds of pounds a month for a great accountant. Our expert accountants for small businesses and freelancers charge a fixed monthly fee, with no hidden costs. Your exact monthly fee depends on the services you opt for when you get your free quote. If you’ve been a Online Taxation customer for a full year, there won’t be an extra charge for your annual accounts.",
       },
       {
         heading: "What Do Freelance Accountants Do?",
@@ -362,7 +362,7 @@ const Data = [
   //   sole-traders
   {
     slug: "sole-traders",
-    title: "Sole Trader Accounting Services",
+    title: "Sole Trader Accounting Services",
     paragraph1:
       "Being self-employed is simple—until tax season hits. Our sole-trader accountants track every receipt, claim every allowable expense, and file your Self-Assessment early so you keep more profit and stay HMRC-safe. As your earnings grow we automatically review whether switching to a Limited Company will cut your tax bill, giving you the numbers and advice to decide with confidence. Fixed monthly fee, no tie-in—just smart, growth-ready accounting for UK sole traders.",
     paragraph2: "",
@@ -609,12 +609,6 @@ const Data = [
               point:
                 "Tax can also sting once profits climb. Income Tax and National Insurance rates for individuals often exceed the combined corporation-tax and dividend-tax bill a small limited company pays, so higher earners can lose thousands each year. Ask an accountant to run the numbers—switching structure later is common.",
             },
-            {
-              img: SubtractAgain,
-              heading: "",
-              point:
-                "Tax can also sting once profits climb. Income Tax and National Insurance rates for individuals often exceed the combined corporation-tax and dividend-tax bill a small limited company pays, so higher earners can lose thousands each year. Ask an accountant to run the numbers—switching structure later is common.",
-            },
           ],
         },
       ],
@@ -721,7 +715,7 @@ const Data = [
         headingAfter: "",
         img: threeWhyUs,
         paragraph:
-          "Starting a small business is an exciting milestone, but managing accounts and tax can quickly take time away from doing what you love. At online Taxation, we provide affordable, expert small business accounting services that take the pressure off. Our qualified accountants handle your bookkeeping, tax, and compliance, so you can focus on growing your business with confidence.",
+          "Starting a small business is an exciting milestone, but managing accounts and tax can quickly take time away from doing what you love. At Online Taxation, we provide affordable, expert small business accounting services that take the pressure off. Our qualified accountants handle your bookkeeping, tax, and compliance, so you can focus on growing your business with confidence.",
         paragraphtwo:
           "We keep you up to date with changing regulations, including Making Tax Digital, and manage everything when tax deadlines arrive. You’ll also receive clear monthly reports and tax efficiency insights designed to help reduce your tax bill and improve cash flow. With competitive pricing and friendly expert support, we make small business accounting simple and stress-free.",
         pointers: [

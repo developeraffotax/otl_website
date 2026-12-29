@@ -7,7 +7,7 @@ const Cards = ({ data, openIndex, setOpenIndex }) => {
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3 md:gap-4 w-full max-w-4xl">
       {data.map((item, index) => (
         <Card
           key={index}

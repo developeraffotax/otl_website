@@ -13,8 +13,10 @@ function BillingToggle({ isAnnual, onToggle }) {
 
       {/* Monthly Option */}
       <button
+        type="button"
+        aria-pressed={!isAnnual}
         onClick={() => onToggle(false)}
-        className={`relative z-10 flex-1 text-center text-sm font-semibold transition-colors duration-300 ${
+        className={`relative z-10 flex-1 h-full text-center text-sm font-semibold transition-colors duration-300 ${
           !isAnnual ? "text-white" : "text-slate-900"
         }`}
       >
@@ -23,8 +25,10 @@ function BillingToggle({ isAnnual, onToggle }) {
 
       {/* Annual Option */}
       <button
+        type="button"
+        aria-pressed={isAnnual}
         onClick={() => onToggle(true)}
-        className={`relative z-10 flex-1 text-center text-sm font-semibold transition-colors duration-300 ${
+        className={`relative z-10 flex-1 h-full text-center text-sm font-semibold transition-colors duration-300 ${
           isAnnual ? "text-white" : "text-slate-900"
         }`}
       >

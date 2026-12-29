@@ -26,7 +26,7 @@ const data = [
 
 const Cards = () => {
   return (
-    <ul className="grid grid-cols-1 gap-4 list-none mb-3 lg:mb-0">
+    <ul className="grid grid-cols-1 gap-4 list-none w-fit mx-auto md:mx-0">
       {data.map((item) => (
         <Card key={item.key} img={item.img} description={item.description} />
       ))}

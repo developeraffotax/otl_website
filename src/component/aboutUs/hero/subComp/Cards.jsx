@@ -5,7 +5,7 @@ const data = [
   {
     key: 1,
     specifications: "15+",
-    description: "Year of Experience",
+    description: "Years of Experience",
   },
   {
     key: 2,
@@ -21,7 +21,7 @@ const data = [
 
 const Cards = () => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center my-3 md:my-9 xl:my-10 2xl:my-12">
+    <div className="grid grid-cols-3 gap-2 sm:gap-6 justify-items-center mt-6 mb-2 md:my-9 xl:my-10 2xl:my-12">
       {data.map((item) => (
         <Card
           key={item.key}

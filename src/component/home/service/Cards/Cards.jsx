@@ -66,28 +66,24 @@ const data = [
     heading: "Company Formation",
     slug: "company-formation",
     description:
-      "Welcome to online Taxation, your ultimate solution for limited company formation and seamless UK company registration",
+      "Welcome to Online Taxation, your ultimate solution for limited company formation and seamless UK company registration",
   },
 ];
 const Cards = () => {
   return (
-    <section className="py-16 bg-transparent overflow-hidden">
-      {/* FIX 1: Responsive Padding 
-          Using px-4 on mobile and px-16 only on large screens 
-      */}
-      <div className="mx-auto px-4 md:px-10 lg:px-16">
+    <section className="pt-6 md:py-16 bg-transparent overflow-hidden">
+      {/* No side padding on phones: the section already has a gutter and the next card peeks in */}
+      <div className="mx-auto md:px-10 lg:px-16">
         <Splide
           options={{
             type: "loop",
             perPage: 4,
-            perMove: 1, // FIX 2: Better control during transitions
+            perMove: 1,
             gap: "1.5rem",
             pagination: false,
             arrows: true,
             drag: "free",
             snap: true,
-            // Arrows can be hard to click on mobile if they overlap
-            arrows: true,
 
             breakpoints: {
               1280: {
@@ -105,8 +101,8 @@ const Cards = () => {
               },
               640: {
                 perPage: 1,
-                gap: "0.5rem",
-                padding: { right: "2rem" }, // Shows a peek of the next card
+                gap: "0.75rem",
+                padding: { right: "3rem" }, // Shows a peek of the next card
                 arrows: false,
               },
             },
@@ -114,9 +110,8 @@ const Cards = () => {
           aria-label="Services"
         >
           {data.map((item, index) => (
-            <SplideSlide key={index} className="pb-8">
-              {" "}
-              {/* Added padding for card shadows */}
+            <SplideSlide key={index} className="pb-4 md:pb-8">
+              {/* Bottom padding leaves room for the card shadow */}
               <Card
                 img={item.img}
                 heading={item.heading}

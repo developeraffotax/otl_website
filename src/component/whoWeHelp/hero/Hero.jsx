@@ -1,14 +1,13 @@
 import React from "react";
-import Link from "next/link";
 import ContactUsBtn from "@/component/shared/button/ContactUsBtn";
 
 const Hero = ({ data }) => {
   return (
-    <div className="relative bg-linear-to-r from-blue-50 via-blue-50 to-transparent px-8 md:px-16 xl:px-44 py-8 md:py-16 overflow-hidden">
-      <div className="container mx-auto flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16">
-        {/* left text */}
-        <div className="flex-1 max-w-xl ">
-          <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight mb-6 text-custom-text text-center md:text-start">
+    <div className="relative bg-linear-to-r from-blue-50 via-blue-50 to-transparent px-4 md:px-16 xl:px-44 py-8 md:py-16 overflow-hidden">
+      <div className="container mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16">
+        {/* left text: w-full keeps it inside the screen when the row stacks on phones */}
+        <div className="w-full lg:flex-1 max-w-xl">
+          <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight mb-4 md:mb-6 text-custom-text text-center md:text-start">
             {data.title}
           </h1>
 
@@ -27,25 +26,27 @@ const Hero = ({ data }) => {
               {data.pointers.map((pointer, index) => (
                 <li key={index} className="flex items-start gap-2">
                   <img
-                    src={pointer.img.src}
+                    src={pointer.img?.src || pointer.img}
                     alt=""
-                    className="w-5 h-5 mt-0.5"
+                    className="w-5 h-5 mt-0.5 shrink-0"
                   />
                   <span>{pointer.point}</span>
                 </li>
               ))}
             </ul>
           )}
-          <div className="w-full md:w-1/2 2xl:w-1/3 flex justify-center md:justify-start ">
+          <div className="mt-2 flex justify-center md:justify-start">
             <ContactUsBtn />
           </div>
         </div>
 
         {/* image */}
-        <div className="flex-1 w-full max-w-md lg:max-w-lg">
+        <div className="w-full lg:flex-1 max-w-md lg:max-w-lg">
           <img
             src={data.image.src}
-            alt={data.title}
+            width={data.image.width}
+            height={data.image.height}
+            alt=""
             className="w-full h-auto rounded-2xl object-cover"
           />
         </div>

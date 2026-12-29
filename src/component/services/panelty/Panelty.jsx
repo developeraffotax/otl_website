@@ -14,11 +14,11 @@ const Panelty = ({ data }) => {
     highlightedtextLast,
   } = data;
   return (
-    <div className="flex flex-col w-full px-3 md:px-16 xl:px-44 py-4 lg:py-8 z-50 gap-4 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center justify-between">
-      <h1 className="text-center text-custom-text text-2xl md:text-3xl 2xl:text-4xl ">
+    <div className="flex flex-col w-full px-4 md:px-16 xl:px-44 py-8 z-50 gap-4 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center justify-between">
+      <h2 className="text-center text-custom-text text-2xl md:text-3xl 2xl:text-4xl ">
         {heading}
-      </h1>
-      <p className="text-2xl md:text-3xl text-center px-3 md:px-9 2xl:w-3/4">
+      </h2>
+      <p className="text-lg md:text-3xl leading-relaxed md:leading-normal text-center md:px-9 2xl:w-3/4">
         {paragraph} <span className="text-custom-text">{highlightedtext}</span>{" "}
         {paraAgain}
         <span className="text-custom-text">{highlightedtextAgain}</span>

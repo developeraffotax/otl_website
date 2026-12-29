@@ -9,7 +9,7 @@ const StepByStep = ({ data }) => {
     data;
 
   return (
-    <section className="px-3 md:px-16 xl:px-44 py-12 md:py-20 bg-custom-bg">
+    <section className="px-4 md:px-16 xl:px-44 py-10 md:py-20 bg-custom-bg">
       <div className="container mx-auto flex flex-col items-center">
         {/* Heading */}
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 text-white">
@@ -18,9 +18,8 @@ const StepByStep = ({ data }) => {
           {headingAgain}
         </h2>
 
-        {/* Description (Added this since it was in your data) */}
         {description && (
-          <p className="text-white text-center max-w-2xl mb-12">
+          <p className="text-white text-center max-w-2xl mb-8 md:mb-12">
             {description}
           </p>
         )}

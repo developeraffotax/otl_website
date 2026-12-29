@@ -63,15 +63,15 @@ const data = [
     heading: "Company Formation",
     slug: "company-formation",
     description:
-      "Welcome to online Taxation, your ultimate solution for limited company formation and seamless UK company registration",
+      "Welcome to Online Taxation, your ultimate solution for limited company formation and seamless UK company registration",
   },
 ];
 
 const Cards = () => {
   return (
-    <section className="py-16 bg-transparent">
+    <section className="pt-8 md:py-16 bg-transparent w-full">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 md:gap-6">
           {data.map((item, index) => (
             <Card
               key={index}

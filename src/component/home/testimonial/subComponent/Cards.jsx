@@ -43,13 +43,12 @@ const Cards = () => {
 
   return (
     <div className="flex flex-col items-center md:items-start">
-      <div className="text-center md:text-start max-w-2xl mb-8">
-        <p className="text-gray-400 text-lg leading-relaxed mb-4">
+      {/* The min height stops the photos jumping when a shorter quote is picked on a phone */}
+      <div className="text-center md:text-start max-w-2xl mb-6 md:mb-8 min-h-48 md:min-h-0">
+        <p className="text-gray-500 text-base md:text-lg leading-relaxed mb-4">
           {data[activeIndex].description}
         </p>
-        <h4 className="text-gray-400 font-semibold">
-          {data[activeIndex].name}
-        </h4>
+        <p className="text-gray-500 font-semibold">{data[activeIndex].name}</p>
       </div>
 
       <div className="flex items-center gap-4">

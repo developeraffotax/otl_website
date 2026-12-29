@@ -6,7 +6,7 @@ const Point = ({ img, point, heading }) => {
 
   return (
     <div className="flex flex-row gap-2 align-center items-center">
-      {img && <Image src={img} alt="img" />}
+      {img && <Image src={img} alt="" className="shrink-0" />}
       <p>
         <span className="font-semibold">{heading}</span>
         {point}

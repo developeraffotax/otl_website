@@ -10,144 +10,141 @@ import Pop from "./subComp/Pop";
 import { useState } from "react";
 import Data from "@/component/tempData/servicePgData";
 
-const Navbar = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const pathname = usePathname();
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/Pricing", label: "Pricing" },
+  { href: "/Service", label: "Services" },
+  { href: "/AboutUs", label: "About" },
+  { href: "/Contact", label: "Contact" },
+];
 
-  const onClick = () => {
-    setMenuOpen(!menuOpen);
-  };
+const Logo = ({ className }) => (
+  <img
+    src={logo.src}
+    width={logo.width}
+    height={logo.height}
+    alt="Online Taxation"
+    className={className}
+  />
+);
+
+const Navbar = () => {
+  const pathname = usePathname();
+  // The menu is open only for the page it was opened on, so following a link closes it.
+  const [menuOpenOn, setMenuOpenOn] = useState(null);
+  const menuOpen = menuOpenOn === pathname;
+
+  const toggleMenu = () => setMenuOpenOn(menuOpen ? null : pathname);
+  const closeMenuPanel = () => setMenuOpenOn(null);
 
   const isActive = (href) => {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };
 
-  const linkClass = (href) =>
-    isActive(href)
-      ? "text-custom-text font-medium border-b-2 border-custom-text text-center p-2"
-      : "text-gray-500 font-light";
+  const desktopLinkClass = (href) =>
+    `px-2 py-2 text-center border-b-2 transition-colors ${
+      isActive(href)
+        ? "text-custom-text font-medium border-custom-text"
+        : "text-gray-500 font-light border-transparent hover:text-custom-bg"
+    }`;
+
+  const mobileLinkClass = (href) =>
+    `block rounded-lg px-3 py-3 text-base transition-colors ${
+      isActive(href)
+        ? "bg-blue-50 text-custom-text font-medium"
+        : "text-gray-600 active:bg-gray-100"
+    }`;
 
   return (
     <>
       {/* Desktop Navbar */}
-      <div className=" w-full px-3 md:px-16 xl:px-44 py-4 lg:py-8 z-50 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center justify-between hidden lg:flex sticky top-0 border-b border-b-gray-300">
+      <div className="w-full px-4 md:px-16 xl:px-44 py-4 lg:py-8 z-50 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center justify-between hidden lg:flex sticky top-0 border-b border-b-gray-300">
         <div className="flex-1">
           <Link href="/" className="navbar-logo cursor-pointer inline-block">
-            <img src={logo.src} alt="Logo" />
+            <Logo className="h-9 w-auto xl:h-10" />
           </Link>
         </div>
 
-        <div className="navbar-link flex items-center gap-6 xl:gap-10">
-          <Link
-            href="/"
-            className={`p-1 text-center transition-colors ${linkClass("/")}`}
-          >
-            Home
-          </Link>
-          <Link
-            href="/Pricing"
-            className={`p-1 text-center transition-colors ${linkClass("/Pricing")}`}
-          >
-            Pricing
-          </Link>
-          <div className="group relative">
-            {/* 1. The Trigger Link */}
-            <Link
-              href="/Service"
-              className={`p-1 text-center transition-colors ${linkClass("/Service")}`}
-            >
-              Services
-            </Link>
+        <nav aria-label="Main" className="navbar-link flex items-center gap-3 xl:gap-8">
+          {links.map((link) =>
+            link.href === "/Service" ? (
+              <div key={link.href} className="group relative">
+                {/* 1. The Trigger Link */}
+                <Link href={link.href} className={`inline-block ${desktopLinkClass(link.href)}`}>
+                  {link.label}
+                </Link>
 
-            {/* 2. The Positioned Container */}
-            <div className="absolute top-full left-1/2 -translate-x-1/2 w-[80vw] max-w-8xl hidden group-hover:block z-50 pt-4">
-              <div className="bg-white border border-gray-300 rounded-3xl overflow-hidden shadow-2xl">
-                <Pop data={Data} />
+                {/* 2. The Positioned Container */}
+                <div className="absolute top-full left-1/2 -translate-x-1/2 w-[80vw] max-w-7xl hidden group-hover:block group-focus-within:block z-50 pt-4">
+                  <div className="bg-white border border-gray-300 rounded-3xl overflow-hidden shadow-2xl">
+                    <Pop data={Data} />
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-
-          <Link
-            href="/AboutUs"
-            className={`p-1 text-center transition-colors ${linkClass("/AboutUs")}`}
-          >
-            About
-          </Link>
-          <Link
-            href="/Contact"
-            className={`p-1 text-center transition-colors ${linkClass("/Contact")}`}
-          >
-            Contact
-          </Link>
-        </div>
+            ) : (
+              <Link key={link.href} href={link.href} className={desktopLinkClass(link.href)}>
+                {link.label}
+              </Link>
+            ),
+          )}
+        </nav>
 
         <div className="flex-1 flex justify-end items-center gap-2">
           <Email />
-          <ContactUsBtn />
+          <ContactUsBtn className="cursor-pointer whitespace-nowrap bg-custom-bg hover:opacity-90 text-white px-5 xl:px-8 py-2.5 rounded-lg font-medium transition-all duration-200 shadow-md active:scale-95" />
         </div>
       </div>
 
       {/* Mobile & Tablet Navbar */}
-      <nav className="sticky top-0 z-50 w-full lg:hidden">
-        <div className="w-full px-4 md:px-8 py-4 z-50 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center justify-between flex lg:hidden sticky top-0 border-b border-b-gray-300">
-          <Link href="/" className="navbar-logo cursor-pointer">
-            <img src={logo.src} alt="" />
+      <div className="sticky top-0 z-50 w-full lg:hidden">
+        <div className="w-full px-4 md:px-8 py-3 bg-linear-to-r from-blue-50 via-blue-50 to-white items-center justify-between flex border-b border-b-gray-300">
+          <Link href="/" className="navbar-logo cursor-pointer" onClick={closeMenuPanel}>
+            <Logo className="h-8 w-auto sm:h-9" />
           </Link>
-          <div className="cursor-pointer" onClick={onClick}>
+          <button
+            type="button"
+            onClick={toggleMenu}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg active:bg-blue-100"
+          >
             <img
               src={menuOpen ? closeMenu.src : HamburgerMenu.src}
-              alt={menuOpen ? "Close Menu" : "Menu"}
-              className="w-6 h-auto block"
+              width={24}
+              height={24}
+              alt=""
+              className="w-6 h-6 block"
             />
-          </div>
+          </button>
         </div>
 
         {/* Mobile & Tablet Menu Dropdown */}
         {menuOpen && (
-          <div className="flex lg:hidden flex-col bg-white shadow-lg absolute w-full z-40 px-4 md:px-8 py-4">
-            <Link
-              href="/"
-              className={`p-2 ${linkClass("/")}`}
-              onClick={onClick}
-            >
-              Home
-            </Link>
-            <Link
-              href="/Pricing"
-              className={`p-2 ${linkClass("/Pricing")}`}
-              onClick={onClick}
-            >
-              Pricing
-            </Link>
-            <Link
-              href="/Service"
-              className={`p-2 ${linkClass("/Service")}`}
-              onClick={onClick}
-            >
-              Services
-            </Link>
-            <Link
-              href="/AboutUs"
-              className={`p-2 ${linkClass("/AboutUs")}`}
-              onClick={onClick}
-            >
-              About
-            </Link>
-            <Link
-              href="/Contact"
-              className={`p-2 ${linkClass("/Contact")}`}
-              onClick={onClick}
-            >
-              Contact
-            </Link>
-            <div className="flex gap-2 mt-4">
-              <Email />
-              <ContactUsBtn />
+          <nav
+            id="mobile-menu"
+            aria-label="Main"
+            className="absolute inset-x-0 top-full z-40 flex max-h-[calc(100dvh-4rem)] flex-col gap-1 overflow-y-auto bg-white px-4 md:px-8 py-3 shadow-lg"
+          >
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={mobileLinkClass(link.href)}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                onClick={closeMenuPanel}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <div className="grid grid-cols-2 gap-3 border-t border-gray-200 pt-4 mt-2 pb-1">
+              <Email className="flex items-center justify-center rounded-lg border border-custom-bg px-4 py-2.5 font-medium text-custom-bg" />
+              <ContactUsBtn className="cursor-pointer whitespace-nowrap rounded-lg bg-custom-bg px-4 py-2.5 font-medium text-white shadow-md active:scale-95" />
             </div>
-          </div>
+          </nav>
         )}
-      </nav>
+      </div>
     </>
   );
 };

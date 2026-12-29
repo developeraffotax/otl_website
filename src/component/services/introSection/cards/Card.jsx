@@ -11,7 +11,7 @@ const Card = ({ card }) => {
         <img
           src={img?.src || img}
           alt={heading}
-          className="w-full h-48 object-cover"
+          loading="lazy" className="w-full h-44 md:h-48 object-cover"
         />
       </div>
 

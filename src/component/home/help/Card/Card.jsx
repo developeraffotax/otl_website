@@ -25,15 +25,15 @@ const Card = ({ slug, img, heading, description }) => {
   before:bg-custom-bg
   before:rounded-r-lg"
     >
-      <div className="flex flex-col items-center text-center">
+      <div className="flex flex-col items-center text-center h-full">
         <div className="mb-4">
-          <Image src={img} alt={heading} width={80} height={80} />
+          <Image src={img} alt="" width={80} height={80} />
         </div>
         <h3 className="text-xl font-semibold text-gray-800 mb-3">{heading}</h3>
-        <p className="text-gray-600 text-sm leading-relaxed">{description}</p>
+        <p className="text-gray-600 text-sm leading-relaxed mb-4">{description}</p>
         <Link
           href={`/WhoWeHelp/${slug}`}
-          className="bg-custom-bg text-white px-8 py-2 mt-3 font-semibold border-2 rounded-lg border-transparent hover:opacity-90 transition-opacity"
+          className="bg-custom-bg text-white px-8 py-2.5 mt-auto font-semibold border-2 rounded-lg border-transparent hover:opacity-90 transition-opacity"
         >
           Find Out More
         </Link>

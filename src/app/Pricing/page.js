@@ -6,7 +6,7 @@ export default function PricePage() {
   return (
     <>
       <Price />
-      <Pricing />
+      <Pricing hideHeading />
       <Benefit />
     </>
   );

@@ -1,134 +1,145 @@
 "use client";
 
-import React from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
-import axios from "axios";
 import formImg from "@/assets/contactUs/formImg.svg";
 import Image from "next/image";
+import { SERVICE_OPTIONS } from "@/lib/formOptions";
+import {
+  EMAIL_RULES,
+  FieldError,
+  Honeypot,
+  inputClass,
+  submitEnquiry,
+} from "@/component/shared/form/formKit";
 
 const Formy = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
     reset,
   } = useForm();
 
   const onSubmit = async (data) => {
-    try {
-      const res = await axios.post(`/api/contacttwo`, data);
-      toast.success(res.data.message);
-      console.log(data);
-      reset();
-
-      await new Promise((res) => setTimeout(res, 2000));
-    } catch (error) {
-      console.log("error occurred when trying to submiting form", error);
-      toast.error("Failed submit Form");
-    }
+    const sent = await submitEnquiry("/api/contacttwo", data, setError);
+    if (sent) reset();
   };
+
   return (
     <div className="w-full max-w-4xl mx-auto flex flex-col md:flex-row border border-gray-200 rounded-2xl overflow-hidden shadow-lg bg-white">
       <div className="hidden md:block md:w-1/2">
-        <Image
-          src={formImg}
-          alt="Contact form illustration"
-          className="w-full h-full object-cover"
-        />
+        <Image src={formImg} alt="" className="w-full h-full object-cover" />
       </div>
-      <div className="flex flex-col w-full md:w-1/2 p-6 md:p-8">
-        <h1 className="text-2xl md:text-3xl font-bold mb-1 text-gray-900">
-          Message Us
-        </h1>
-        <p className="mb-6 text-gray-600 text-sm">
-          We'll get back to you within 24 hours.
-        </p>
+      <div className="flex flex-col w-full md:w-1/2 p-5 sm:p-6 md:p-8">
+        <h2 className="text-2xl md:text-3xl font-bold mb-1 text-gray-900">Message Us</h2>
+        <p className="mb-6 text-gray-600 text-sm">We&apos;ll get back to you within 24 hours.</p>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          {/* Full Name */}
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative space-y-4">
+          <Honeypot register={register} />
+
           <div>
+            <label htmlFor="contact-fullname" className="sr-only">
+              Full name
+            </label>
             <input
+              id="contact-fullname"
               type="text"
-              {...register("fullname", { required: true })}
-              placeholder="*Enter Full Name:"
-              className="border border-gray-300 px-4 py-3 w-full rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
-            />
-            {errors.fullname && (
-              <p className="text-red-600 text-xs mt-1">Enter your name</p>
-            )}
-          </div>
-
-          {/* Company Name */}
-          <div>
-            <input
-              type="text"
-              {...register("companyName", { required: true })}
-              placeholder="*Enter Company Name:"
-              className="border border-gray-300 px-4 py-3 w-full rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
-            />
-            {errors.companyName && (
-              <p className="text-red-600 text-xs mt-1">
-                Enter your company name
-              </p>
-            )}
-          </div>
-
-          {/* Email */}
-          <div>
-            <input
-              type="email"
-              {...register("email", {
-                required: true,
-                pattern: /^\S+@\S+$/i,
+              autoComplete="name"
+              placeholder="Full Name *"
+              aria-invalid={errors.fullname ? "true" : undefined}
+              className={inputClass}
+              {...register("fullname", {
+                required: "Enter your name",
+                maxLength: { value: 100, message: "Name is too long" },
               })}
-              placeholder="*Email:"
-              className="border border-gray-300 px-4 py-3 w-full rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
             />
-            {errors.email && (
-              <p className="text-red-600 text-xs mt-1">Enter a valid email</p>
-            )}
+            <FieldError error={errors.fullname} />
           </div>
 
-          {/* Service Selection */}
           <div>
+            <label htmlFor="contact-company" className="sr-only">
+              Company name
+            </label>
+            <input
+              id="contact-company"
+              type="text"
+              autoComplete="organization"
+              placeholder="Company Name *"
+              aria-invalid={errors.companyName ? "true" : undefined}
+              className={inputClass}
+              {...register("companyName", {
+                required: "Enter your company name",
+                maxLength: { value: 150, message: "Company name is too long" },
+              })}
+            />
+            <FieldError error={errors.companyName} />
+          </div>
+
+          <div>
+            <label htmlFor="contact-email" className="sr-only">
+              Email
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              placeholder="Email *"
+              aria-invalid={errors.email ? "true" : undefined}
+              className={inputClass}
+              {...register("email", EMAIL_RULES)}
+            />
+            <FieldError error={errors.email} />
+          </div>
+
+          <div>
+            <label htmlFor="contact-service" className="sr-only">
+              Service
+            </label>
             <select
-              {...register("serviceType", { required: true })}
-              className="border border-gray-300 px-4 py-3 w-full rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-gray-400 text-gray-500"
+              id="contact-service"
               defaultValue=""
+              aria-invalid={errors.serviceType ? "true" : undefined}
+              className={`${inputClass} cursor-pointer`}
+              {...register("serviceType", { required: "Select a service" })}
             >
               <option value="" disabled>
-                Select Service:
+                Select Service *
               </option>
-              <option value="tax">Tax</option>
-              <option value="counseling">Counseling</option>
+              {SERVICE_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
             </select>
-            {errors.serviceType && (
-              <p className="text-red-600 text-xs mt-1">Select a service</p>
-            )}
+            <FieldError error={errors.serviceType} />
           </div>
 
-          {/* Message */}
           <div>
+            <label htmlFor="contact-message" className="sr-only">
+              Message
+            </label>
             <textarea
-              rows="4"
-              {...register("message", { required: true })}
-              placeholder="Message:"
-              className="border border-gray-300 px-4 py-3 w-full rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-gray-400 resize-none"
+              id="contact-message"
+              rows={4}
+              placeholder="Message *"
+              aria-invalid={errors.message ? "true" : undefined}
+              className={`${inputClass} resize-none`}
+              {...register("message", {
+                required: "Message is required",
+                maxLength: { value: 5000, message: "Keep your message under 5,000 characters" },
+              })}
             />
-            {errors.message && (
-              <p className="text-red-600 text-xs mt-1">Message is required</p>
-            )}
+            <FieldError error={errors.message} />
           </div>
 
           <div className="flex justify-center pt-2">
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`bg-custom-bg text-white px-12 py-3 rounded-md hover:bg-slate-700 transition duration-300 text-sm font-medium ${
-                isSubmitting
-                  ? "cursor-not-allowed opacity-70"
-                  : "cursor-pointer"
+              className={`w-full sm:w-auto bg-custom-bg text-white px-12 py-3 rounded-md hover:opacity-90 transition duration-300 text-base md:text-sm font-medium ${
+                isSubmitting ? "cursor-not-allowed opacity-60" : "cursor-pointer"
               }`}
             >
               {isSubmitting ? "Sending..." : "Send Message"}

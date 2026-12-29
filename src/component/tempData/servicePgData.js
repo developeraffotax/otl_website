@@ -1063,7 +1063,7 @@ const Data = [
       highlightedtextAgain: " immediate £100 fine",
       paraAgainAgain:
         " for late submissions. Penalties increase with further delays. By entrusting",
-      highlightedtextLast: " Online Taxtaion with your self-assessment ",
+      highlightedtextLast: " Online Taxation with your self-assessment ",
       paraLast:
         "submission, you gain peace of mind that deadlines are met, and penalties are avoided.",
     },
@@ -1206,7 +1206,7 @@ const Data = [
           "The main rate is 25% for profits over £250,000, with a small profits rate of 19% for profits under £50,000.",
       },
       {
-        heading: "Can online Taxation help with late CT600 filings?",
+        heading: "Can Online Taxation help with late CT600 filings?",
         description:
           "Yes, we can help file late returns and advise on minimising penalties and interest charges where possible.",
       },
@@ -1361,7 +1361,7 @@ const Data = [
     ContactUsSection: {
       heading: "Contact Us",
       description:
-        "Stop worrying about the complexity of preparing UK company accounts. Let Online Taxtaion handle your annual accounts services while you focus on growing your business. Contact us today for a free consultation and experience the difference our expertise can make.",
+        "Stop worrying about the complexity of preparing UK company accounts. Let Online Taxation handle your annual accounts services while you focus on growing your business. Contact us today for a free consultation and experience the difference our expertise can make.",
     },
     whyUsSection: [
       {

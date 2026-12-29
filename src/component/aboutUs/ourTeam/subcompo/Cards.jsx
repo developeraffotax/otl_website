@@ -33,7 +33,7 @@ const data = [
 
 const Cards = () => {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 md:gap-8">
       {data.map((card) => {
         const { key, img, name, position } = card;
         return <Card key={key} img={img} name={name} position={position} />;

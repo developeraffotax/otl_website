@@ -7,8 +7,10 @@ const Card = ({ item, isOpen, onToggle }) => {
     <div className="bg-white rounded-xl overflow-hidden">
       {/* Question Header */}
       <button
+        type="button"
         onClick={onToggle}
-        className="w-full flex items-center justify-between p-5 md:p-6 text-left cursor-pointer transition-colors duration-200"
+        aria-expanded={isOpen}
+        className="w-full flex items-center justify-between p-4 md:p-6 text-left cursor-pointer transition-colors duration-200"
       >
         <span className="text-base md:text-lg font-medium text-gray-800 pr-4">
           {item.heading}
@@ -46,19 +48,23 @@ const Card = ({ item, isOpen, onToggle }) => {
         </span>
       </button>
 
-      {/* Answer Content */}
+      {/* Answer Content: the grid row animates between 0 and the full height of the
+          answer, so a long answer is never cut off (a fixed max-height used to clip it). */}
       <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-[500px]" : "max-h-0"
+        inert={!isOpen}
+        className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
+          isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
-        <div className="px-5 md:px-6 pb-5 md:pb-6 text-gray-600 text-sm md:text-base leading-relaxed">
-          <p>{item.description}</p>
-          <Points points={item.descriptionPoints} />
-          {item.descriptionConclusion && (
-            <p className="mt-4 text-gray-700 font-medium">{item.descriptionConclusion}</p>
-          )}
-          <Faqs faqs={item.faqs} />
+        <div className="overflow-hidden">
+          <div className="px-4 md:px-6 pb-4 md:pb-6 text-gray-600 text-sm md:text-base leading-relaxed">
+            <p>{item.description}</p>
+            <Points points={item.descriptionPoints} />
+            {item.descriptionConclusion && (
+              <p className="mt-4 text-gray-700 font-medium">{item.descriptionConclusion}</p>
+            )}
+            <Faqs faqs={item.faqs} />
+          </div>
         </div>
       </div>
     </div>

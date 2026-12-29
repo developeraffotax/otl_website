@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import FeatureList from "./FeatureList";
 import { FEATURES } from "./pricingconstants";
 
@@ -33,10 +34,11 @@ function PricingCard({ plan, isAnnual, isPopular, planIndex }) {
           Most Popular
         </div>
       ) : (
-        <div className="h-8 w-full"></div>
+        // Lines the card tops up when cards sit side by side; not needed when they stack on phones.
+        <div className="hidden sm:block h-8 w-full"></div>
       )}
       <div
-        className={`flex flex-col items-center p-8 bg-white text-black shadow-2xl w-full max-w-sm text-center flex-1 ${
+        className={`flex flex-col items-center p-6 sm:p-8 bg-white text-black shadow-2xl w-full max-w-sm text-center flex-1 ${
           isPopular
             ? "border-4 border-custom-text rounded-b-3xl"
             : "border border-slate-700 rounded-3xl"
@@ -47,8 +49,8 @@ function PricingCard({ plan, isAnnual, isPopular, planIndex }) {
             {percentageOff}% OFF
           </span>
         )}
-        <h2 className="text-xl font-medium mb-2">{name}</h2>
-        <div className="flex flex-row items-center gap-2">
+        <h3 className="text-xl font-medium mb-2">{name}</h3>
+        <div className="flex flex-row flex-wrap items-center justify-center gap-x-2">
           {percentageOff > 0 && (
             <p className="text-sm text-gray-400 line-through mb-4">
               £{originalPrice}/{isAnnual ? "year" : "month"}
@@ -62,9 +64,12 @@ function PricingCard({ plan, isAnnual, isPopular, planIndex }) {
           </div>
         </div>
 
-        <button className="w-full py-4 px-10 bg-custom-bg text-white font-bold rounded-2xl hover:opacity-90 transition-colors mb-6">
+        <Link
+          href="/Contact"
+          className="block w-full py-4 px-10 bg-custom-bg text-white font-bold rounded-2xl hover:opacity-90 transition-opacity mb-6"
+        >
           Get Started
-        </button>
+        </Link>
 
         <FeatureList features={features} />
       </div>

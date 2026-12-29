@@ -12,14 +12,20 @@
   --color-foreground: var(--foreground);
   --color-custom-bg: var(--custom-bg);
   --color-custom-text: var(--custom-text);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: Arial, Helvetica, sans-serif;
 }
-
 
 body {
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+  /* A long unbroken word (an email address, a URL) wraps instead of widening the page. */
+  overflow-wrap: break-word;
+}
+
+/* Tailwind v4 leaves buttons with the default arrow cursor. */
+button:not(:disabled),
+[role="button"]:not(:disabled) {
+  cursor: pointer;
 }
 
 /* Splide arrow positioning */
@@ -38,8 +44,10 @@ body {
   right: -2.5rem !important;
 }
 
+/* Vertical only: Splide sets the horizontal padding itself (the next-card peek on phones). */
 .splide__track {
-  padding: 0.5rem 0 !important;
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
 }
 
 .splide__slide {
@@ -49,4 +57,3 @@ body {
 .splide__list {
   align-items: stretch !important;
 }
-

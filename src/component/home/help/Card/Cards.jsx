@@ -26,7 +26,7 @@ const data = [
     img: limitedCompany,
     heading: "Limited Company",
     description:
-      "Expert bookkeeping assistance for your growing business If you are finding Limited Company finances time consuming and a real headache, don't worry, Online Taxtation Limited Company Accounts Service can help.",
+      "Expert bookkeeping assistance for your growing business If you are finding Limited Company finances time consuming and a real headache, don't worry, Online Taxation Limited Company Accounts Service can help.",
   },
   {
     slug: "small-businesses",
@@ -47,13 +47,13 @@ const data = [
     img: contractors,
     heading: "Contractors",
     description:
-      "Experienced bookkeeping services for contractors Managing your Lifestyle Business  accounts can often get pushed to the bottom of the to-do list. Why waste time stressing about your business finances when online Taxation team of expert accountants can take care of everything for you.",
+      "Experienced bookkeeping services for contractors Managing your Lifestyle Business  accounts can often get pushed to the bottom of the to-do list. Why waste time stressing about your business finances when Online Taxation team of expert accountants can take care of everything for you.",
   },
 ];
 
 const Cards = () => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6 h-1/2">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 pt-6 md:p-6">
       {data.map((item, index) => (
         <Card
           key={index}

@@ -2,7 +2,10 @@ import Image from "next/image";
 
 const Card = ({ item, isActive, onClick }) => {
   return (
-    <div
+    <button
+      type="button"
+      aria-label={`Show the review from ${item.name.replace(/^[_\s]+/, "")}`}
+      aria-pressed={isActive}
       className="flex flex-col items-center cursor-pointer"
       onClick={onClick}
     >
@@ -15,15 +18,16 @@ const Card = ({ item, isActive, onClick }) => {
       >
         <Image
           src={item.img}
-          alt={item.name}
+          alt=""
           width={64}
           height={64}
           className="w-full h-full object-cover"
         />
       </div>
 
-      {isActive && <div className="w-8 h-1 bg-blue-500 rounded-full mt-2" />}
-    </div>
+      {/* Always rendered so the row height does not change with the selection */}
+      <span className={`w-8 h-1 rounded-full mt-2 ${isActive ? "bg-blue-500" : "bg-transparent"}`} />
+    </button>
   );
 };
 

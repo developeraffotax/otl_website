@@ -10,6 +10,7 @@ const Card = ({ img, position, name }) => {
           alt={name}
           width={250}
           height={333}
+          sizes="(min-width: 768px) 25vw, 50vw"
           className="w-full h-full object-cover"
         />
       </div>

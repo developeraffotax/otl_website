@@ -5,10 +5,10 @@ import Card from "./subComponent/Card";
 
 const Hero = () => {
   return (
-    <div className="relative bg-linear-to-r from-blue-50 via-blue-50 to-transparent px-3 md:px-16 xl:px-44 py-4 md:py-12 2xl:min-h-screen flex justify-center flex-col overflow-hidden">
-      <div className="flex flex-col lg:flex-row items-center justify-between">
+    <div className="relative bg-linear-to-r from-blue-50 via-blue-50 to-transparent px-4 md:px-16 xl:px-44 py-6 md:py-12 2xl:min-h-screen flex justify-center flex-col overflow-hidden">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10">
         {/* left text */}
-        <div className="w-full md:w-2/3 2xl:w-1/2">
+        <div className="w-full md:w-2/3 lg:w-1/2">
           <h1 className="text-custom-bg text-3xl md:text-4xl lg:text-5xl 2xl:text-6xl font-bold leading-tight mb-4">
             We Deliver
             <span className="text-custom-text "> Professional Accounting </span>
@@ -19,11 +19,13 @@ const Hero = () => {
           {/* Curved line SVG */}
           <img
             src={curveLine.src}
-            alt="curveLine"
-            className="my-2 md:my-4 lg:my-6 xl:my-8 2xl:my-10 w-5/6"
+            width={curveLine.width}
+            height={curveLine.height}
+            alt=""
+            className="my-2 md:my-4 lg:my-6 xl:my-8 2xl:my-10 w-5/6 h-auto"
           />
 
-          <p className="text-gray-600 text-base  leading-relaxed mb-8 w-full">
+          <p className="text-gray-600 text-base leading-relaxed md:mb-8 w-full">
             Online tax returns for every UK business shape From self-employed
             and sole traders to limited companies, partnerships, landlords and
             start-ups, we file fast, claim every allowance and keep you 100%
@@ -31,14 +33,13 @@ const Hero = () => {
             unlimited support. Grow your business while our UK accountants
             handle the numbers.
           </p>
-          <div className="w-full md:w-1/2 2xl:w-50 text-center">
-            <GetStartedNow />
-          </div>
+          {/* On phones the quote form sits straight below, so the button is hidden there */}
+          <GetStartedNow />
         </div>
 
-        {/* form */}
-        <div className="w-full md:w-2/3 2xl:w-1/3 h-full bg-white rounded-2xl shadow-xl p-6 md:p-8  flex flex-col justify-center">
-          <h2 className="text-custom-bg text-xl md:text-3xl font-bold mb-6">
+        {/* form: this card is the only border, QuoteForm draws none of its own */}
+        <div className="w-full md:w-2/3 lg:w-[46%] 2xl:w-5/12 bg-white rounded-2xl shadow-xl p-5 sm:p-6 md:p-8">
+          <h2 className="text-custom-bg text-2xl md:text-3xl font-bold mb-5 md:mb-6">
             Quick <span className="text-custom-text"> Quote </span>
           </h2>
           <QuoteForm />

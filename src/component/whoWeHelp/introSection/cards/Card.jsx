@@ -10,7 +10,7 @@ const Card = ({ card }) => {
         <img
           src={img?.src}
           alt={heading}
-          className="w-full h-1/2 object-cover"
+          loading="lazy" className="w-full h-auto object-cover"
         />
       </div>
 
