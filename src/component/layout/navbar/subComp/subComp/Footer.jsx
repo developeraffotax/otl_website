@@ -1,37 +1,24 @@
-import React from "react";
-import Image from "next/image";
-import LinkdinIcon from "@/assets/layout/lindin.svg";
-import instagram from "@/assets/layout/instagram.svg";
-import facebook from "@/assets/layout/facebook.svg";
-import whatsapp from "@/assets/layout/whatsapp.svg";
+import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/contact";
 
-const Footer = () => {
+// The strip along the bottom of the services dropdown.
+const Footer = ({ onNavigate }) => {
   return (
-    <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-      <div className="flex flex-wrap justify-center md:justify-start gap-6 font-semibold text-gray-700">
-        <p className="">Get in Touch : </p>
-        <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-custom-text">
+    <div className="flex items-center justify-between gap-4 border-t border-gray-200 bg-white px-5 py-3 text-sm">
+      <p className="text-gray-500">
+        Questions?{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-custom-bg hover:text-custom-text">
           {CONTACT_EMAIL}
         </a>
-        <p>1234 5678 90</p>
-      </div>
-
-      <div className="flex flex-row gap-5 items-center">
-        {[
-          { src: LinkdinIcon, alt: "Linkedin" },
-          { src: instagram, alt: "Instagram" },
-          { src: facebook, alt: "Facebook" },
-          { src: whatsapp, alt: "Whatsapp" },
-        ].map((social, i) => (
-          <Image
-            key={i}
-            src={social.src}
-            alt={social.alt}
-            className="w-6 h-6 hover:scale-110 transition-transform cursor-pointer"
-          />
-        ))}
-      </div>
+      </p>
+      <Link
+        href="/Service"
+        onClick={onNavigate}
+        className="inline-flex items-center gap-1.5 whitespace-nowrap font-medium text-custom-bg hover:text-custom-text"
+      >
+        View all services
+        <span aria-hidden="true">→</span>
+      </Link>
     </div>
   );
 };

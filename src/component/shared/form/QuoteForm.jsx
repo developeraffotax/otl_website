@@ -7,7 +7,10 @@ import { EMAIL_RULES, FieldError, Honeypot, inputClass, submitEnquiry } from "./
 
 // Renders the fields only. The caller supplies the card around it (the home
 // hero and the "Get a Quote" popup both do), so there is a single border.
-const QuoteForm = ({ onSuccess }) => {
+// `variant="popup"` shows the field labels, drops the figure and uses the red button.
+const QuoteForm = ({ onSuccess, variant = "hero" }) => {
+  const popup = variant === "popup";
+  const labelClass = popup ? "mb-1.5 block text-left text-sm font-medium text-gray-700" : "sr-only";
   // The form can be on the page twice (home hero plus the popup), so the field ids are per instance.
   const id = useId();
   const {
@@ -27,18 +30,22 @@ const QuoteForm = ({ onSuccess }) => {
 
   return (
     <div className="flex items-end gap-4">
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative flex min-w-0 flex-1 flex-col gap-4">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+        className={`relative flex min-w-0 flex-1 flex-col ${popup ? "gap-3.5" : "gap-4"}`}
+      >
         <Honeypot register={register} />
 
         <div>
-          <label htmlFor={`${id}-name`} className="sr-only">
+          <label htmlFor={`${id}-name`} className={labelClass}>
             Full name
           </label>
           <input
             id={`${id}-name`}
             type="text"
             autoComplete="name"
-            placeholder="Enter Full Name"
+            placeholder={popup ? "Jane Smith" : "Enter Full Name"}
             aria-invalid={errors.name ? "true" : undefined}
             className={inputClass}
             {...register("name", { required: "Name is required", maxLength: { value: 100, message: "Name is too long" } })}
@@ -47,14 +54,14 @@ const QuoteForm = ({ onSuccess }) => {
         </div>
 
         <div>
-          <label htmlFor={`${id}-company`} className="sr-only">
+          <label htmlFor={`${id}-company`} className={labelClass}>
             Company name
           </label>
           <input
             id={`${id}-company`}
             type="text"
             autoComplete="organization"
-            placeholder="Enter Company Name"
+            placeholder={popup ? "Smith & Co Ltd" : "Enter Company Name"}
             aria-invalid={errors.company ? "true" : undefined}
             className={inputClass}
             {...register("company", {
@@ -66,7 +73,7 @@ const QuoteForm = ({ onSuccess }) => {
         </div>
 
         <div>
-          <label htmlFor={`${id}-turnover`} className="sr-only">
+          <label htmlFor={`${id}-turnover`} className={labelClass}>
             Company turnover
           </label>
           <select
@@ -77,7 +84,7 @@ const QuoteForm = ({ onSuccess }) => {
             {...register("companyTurnover", { required: "Please select a turnover" })}
           >
             <option value="" disabled>
-              Select Company Turnover
+              {popup ? "Select a range" : "Select Company Turnover"}
             </option>
             {TURNOVER_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -89,7 +96,7 @@ const QuoteForm = ({ onSuccess }) => {
         </div>
 
         <div>
-          <label htmlFor={`${id}-email`} className="sr-only">
+          <label htmlFor={`${id}-email`} className={labelClass}>
             Email
           </label>
           <input
@@ -97,7 +104,7 @@ const QuoteForm = ({ onSuccess }) => {
             type="email"
             inputMode="email"
             autoComplete="email"
-            placeholder="Enter Email"
+            placeholder={popup ? "you@company.co.uk" : "Enter Email"}
             aria-invalid={errors.email ? "true" : undefined}
             className={inputClass}
             {...register("email", EMAIL_RULES)}
@@ -108,16 +115,16 @@ const QuoteForm = ({ onSuccess }) => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className={`mt-1 w-full rounded-md bg-custom-bg px-8 py-3 text-base font-medium text-white transition hover:opacity-90 ${
-            isSubmitting ? "cursor-not-allowed opacity-60" : "cursor-pointer"
-          }`}
+          className={`w-full px-8 py-3 text-base text-white transition hover:opacity-90 ${
+            popup ? "mt-1.5 rounded-lg bg-custom-text font-semibold shadow-sm" : "mt-1 rounded-md bg-custom-bg font-medium"
+          } ${isSubmitting ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
         >
-          {isSubmitting ? "Sending..." : "Submit"}
+          {isSubmitting ? "Sending..." : popup ? "Get my quote" : "Submit"}
         </button>
       </form>
 
       {/* Decorative figure beside the fields on wide screens */}
-      <img src={personImg.src} alt="" className="hidden w-24 shrink-0 lg:block xl:w-28" />
+      {!popup && <img src={personImg.src} alt="" className="hidden w-24 shrink-0 lg:block xl:w-28" />}
     </div>
   );
 };

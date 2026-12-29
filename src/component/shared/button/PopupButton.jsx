@@ -21,12 +21,15 @@ const useIsClient = () =>
     () => false,
   );
 
+const defaultCloseClass = "text-gray-400 hover:bg-gray-100 hover:text-gray-600";
+
 /**
  * A button that opens a modal. `children` is a function that receives `close`.
+ * `closeClassName` recolours the close button for a panel with a dark top.
  * reactjs-popup cannot be rendered on the server without a hydration mismatch,
  * so a plain button is rendered until the page has hydrated.
  */
-const PopupButton = ({ label, className, panelClassName = "", children }) => {
+const PopupButton = ({ label, className, panelClassName = "", closeClassName = defaultCloseClass, children }) => {
   const isClient = useIsClient();
 
   const trigger = (
@@ -49,7 +52,7 @@ const PopupButton = ({ label, className, panelClassName = "", children }) => {
           <button
             type="button"
             onClick={close}
-            className="absolute top-3 right-3 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+            className={`absolute top-3 right-3 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-colors ${closeClassName}`}
             aria-label="Close"
           >
             <svg

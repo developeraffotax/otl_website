@@ -1,96 +1,73 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Footer from "./subComp/Footer";
 import Image from "next/image";
 import Link from "next/link";
 
-const Pop = ({ data }) => {
-  const [selectedIndex, setSelectedIndex] = useState(0);
+const logoOf = (item) => item.logo?.src || item.logo;
 
-  const currentData = Array.isArray(data) ? data[selectedIndex] : data;
-  const imageSrc = currentData.logo?.src || currentData.logo;
+// The dropdown under "Services" in the desktop navbar. It has to fit a laptop screen
+// below the header, so each service is one row and only the highlighted one is described.
+// Pointing at (or tabbing to) a row previews it, clicking it opens the service page.
+// `onNavigate` is called when a link is followed, so the navbar can close the dropdown.
+const Pop = ({ data, onNavigate }) => {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const current = data[selectedIndex];
 
   return (
-    <div className="bg-linear-to-r from-blue-50 via-blue-50 to-white px-6 md:px-16 xl:px-44 py-8 text-start">
-      {/* Main Content Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_3fr] items-start gap-2">
-        {/* Left Column: List - Display all items from data array */}
-        <div>
-          <ul className="space-y-1">
-            {data.map((item, index) => (
-              <li
-                key={index}
-                onClick={() => setSelectedIndex(index)}
-                className={`group cursor-pointer transition-all ${
-                  index === selectedIndex
-                    ? "bg-blue-200 p-2 rounded-lg"
-                    : "bg-transparent p-2 hover:bg-blue-50 rounded-lg"
-                }`}
-              >
-                <h2
-                  className={`text-lg font-bold transition-colors ${
-                    index === selectedIndex
-                      ? "text-custom-bg"
-                      : "text-gray-600 group-hover:text-custom-bg"
+    <div className="text-start">
+      <div className="grid grid-cols-2">
+        <ul className="p-2.5">
+          {data.map((item, index) => {
+            const active = index === selectedIndex;
+            return (
+              <li key={item.slug}>
+                <Link
+                  href={`/Services/${item.slug}`}
+                  onMouseEnter={() => setSelectedIndex(index)}
+                  onFocus={() => setSelectedIndex(index)}
+                  onClick={onNavigate}
+                  className={`flex items-center gap-3 rounded-lg px-2.5 py-1.5 text-[15px] font-medium leading-snug transition-colors ${
+                    active ? "bg-blue-100/70 text-custom-bg" : "text-gray-700"
                   }`}
                 >
-                  {item.title}
-                </h2>
-                <p className="text-sm text-gray-500 leading-relaxed mt-2">
-                  {item.paragraph1?.substring(0, 50)}...
-                </p>
+                  <Image src={logoOf(item)} alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
+                  <span className="min-w-0 flex-1">{item.title}</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    className={`h-4 w-4 shrink-0 transition-opacity ${active ? "opacity-70" : "opacity-0"}`}
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M7.21 14.77a.75.75 0 0 1 .02-1.06L11.17 10 7.23 6.29a.75.75 0 1 1 1.04-1.08l4.5 4.25a.75.75 0 0 1 0 1.08l-4.5 4.25a.75.75 0 0 1-1.06-.02Z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </Link>
               </li>
-            ))}
-          </ul>
-        </div>
+            );
+          })}
+        </ul>
 
-        {/* Middle Column: Vertical Divider */}
-        <div className="hidden md:flex justify-center self-stretch py-4">
-          <div className="w-px bg-gray-300 h-full"></div>
-        </div>
-
-        {/* Right Column: Description - Display selected item's full content */}
-        <div className="flex flex-col h-full">
-          <Image
-            src={imageSrc}
-            alt={`${currentData?.title} logo`}
-            width={100}
-            height={40}
-            className="rounded-2xl object-contain"
-          />
-
+        <div className="flex flex-col items-start border-l border-gray-200 bg-blue-50/70 p-6">
+          <Image src={logoOf(current)} alt="" width={48} height={48} className="h-12 w-12" />
           {/* Not an h1: this menu is on every page, and each page has its own h1 */}
-          <p className="text-2xl font-bold tracking-tight text-custom-bg mb-4">
-            {currentData.title}
-          </p>
-          <p className="text-gray-600 leading-7 text-lg">
-            {currentData.paragraph1}
-          </p>
-          {currentData.paragraph2 && (
-            <p className="text-gray-600 leading-7 text-lg mt-4">
-              {currentData.paragraph2}
-            </p>
-          )}
-          {currentData.paragraph3 && (
-            <p className="text-gray-600 leading-7 text-lg mt-4">
-              {currentData.paragraph3}
-            </p>
-          )}
+          <p className="mt-3 text-lg font-bold tracking-tight text-custom-bg">{current.title}</p>
+          <p className="mt-2 line-clamp-6 text-sm leading-6 text-gray-600">{current.paragraph1}</p>
           <Link
-            className="w-full md:w-1/2 flex justify-start mt-3"
-            href={`/Services/${currentData.slug}`}
+            href={`/Services/${current.slug}`}
+            onClick={onNavigate}
+            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-custom-bg px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:opacity-90 active:scale-95"
           >
-            <p className="bg-custom-bg text-white px-8 py-2 border-2 rounded-lg border-transparent hidden md:flex items-center justify-center hover:opacity-90 transition-all active:scale-95 shadow-sm">
-              Learn more...
-            </p>
+            Learn more
+            <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>
 
-      {/* Horizontal Divider */}
-      <hr className="my-10 border-gray-300" />
-
-      {/* Footer Section */}
-      <Footer />
+      <Footer onNavigate={onNavigate} />
     </div>
   );
 };

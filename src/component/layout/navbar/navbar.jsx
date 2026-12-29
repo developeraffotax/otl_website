@@ -37,6 +37,15 @@ const Navbar = () => {
   const toggleMenu = () => setMenuOpenOn(menuOpen ? null : pathname);
   const closeMenuPanel = () => setMenuOpenOn(null);
 
+  // The services dropdown opens on hover through CSS. Following one of its links hides it
+  // until the pointer leaves, otherwise it would stay open on top of the page just opened.
+  const [servicesMenuHidden, setServicesMenuHidden] = useState(false);
+  const hideServicesMenu = (event) => {
+    event.currentTarget.blur();
+    setServicesMenuHidden(true);
+  };
+  const showServicesMenu = () => setServicesMenuHidden(false);
+
   const isActive = (href) => {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
@@ -69,16 +78,31 @@ const Navbar = () => {
         <nav aria-label="Main" className="navbar-link flex items-center gap-3 xl:gap-8">
           {links.map((link) =>
             link.href === "/Service" ? (
-              <div key={link.href} className="group relative">
+              <div
+                key={link.href}
+                className="group relative"
+                onMouseEnter={showServicesMenu}
+                onMouseLeave={showServicesMenu}
+              >
                 {/* 1. The Trigger Link */}
-                <Link href={link.href} className={`inline-block ${desktopLinkClass(link.href)}`}>
+                <Link
+                  href={link.href}
+                  onClick={hideServicesMenu}
+                  className={`inline-block ${desktopLinkClass(link.href)}`}
+                >
                   {link.label}
                 </Link>
 
                 {/* 2. The Positioned Container */}
-                <div className="absolute top-full left-1/2 -translate-x-1/2 w-[80vw] max-w-7xl hidden group-hover:block group-focus-within:block z-50 pt-4">
-                  <div className="bg-white border border-gray-300 rounded-3xl overflow-hidden shadow-2xl">
-                    <Pop data={Data} />
+                {/* The top padding bridges the gap to the link, so the pointer can cross it.
+                    The width and max height keep the panel inside a laptop screen. */}
+                <div
+                  className={`absolute top-full left-1/2 -translate-x-1/2 z-50 w-[min(52rem,calc(100vw-2rem))] pt-5.5 ${
+                    servicesMenuHidden ? "hidden" : "hidden group-hover:block group-focus-within:block"
+                  }`}
+                >
+                  <div className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-xl">
+                    <Pop data={Data} onNavigate={hideServicesMenu} />
                   </div>
                 </div>
               </div>

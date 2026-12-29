@@ -64,13 +64,13 @@ Things that are easy to get wrong:
 - Slugs are repeated by hand outside the data files, so adding or renaming one means updating each list:
   - services: `home/service/Cards/Cards.jsx`, `service/Cards/Cards.jsx`, `layout/footer/components/Services.jsx`, and `SERVICE_OPTIONS` in `src/lib/formOptions.js` (the contact form dropdown, which the server also validates against)
   - audiences: `home/help/Card/Cards.jsx`, `layout/footer/components/ContactUS.jsx` (despite its name, this file holds the WhoWeHelp links)
-- The navbar mega-menu (`layout/navbar/subComp/Pop.jsx`) is the only menu built from `servicePgData`. It reads `logo`, `title`, `paragraph1`–`paragraph3` and `slug` from each entry.
+- The navbar mega-menu (`layout/navbar/subComp/Pop.jsx`) is the only menu built from `servicePgData`. It reads `logo`, `title`, `paragraph1` and `slug` from each entry. It is a compact dropdown that must fit a laptop screen under the header: one row per service (a link to its page) and a short preview of the row that is pointed at. It opens on hover through CSS, and `navbar.jsx` hides it after one of its links is followed, until the pointer leaves.
 
 ### Forms and email
 
 Three forms, each using react-hook-form, posting JSON with axios and reporting through `react-toastify` (`<Toaster />` is mounted in `layout.js`):
 
-- `shared/form/QuoteForm.jsx` posts `{ name, company, companyTurnover, email }` to `/api/contact`. It is used in the home hero and inside the "Get a Quote" popup (`shared/button/ContactUsBtn.jsx`). It renders the fields only: the caller supplies the card around it.
+- `shared/form/QuoteForm.jsx` posts `{ name, company, companyTurnover, email }` to `/api/contact`. It is used in the home hero and inside the "Get a Quote" popup (`shared/button/ContactUsBtn.jsx`). It renders the fields only: the caller supplies the card around it. `variant="popup"` (used by the popup) shows the field labels, leaves out the figure and uses the red button; the hero keeps the default.
 - `contact/postHero/form/Form.jsx` posts `{ fullname, companyName, email, serviceType, message }` to `/api/contacttwo`.
 - `shared/form/GetStarted.jsx` posts `{ email, message }` to `/api/getstarted`.
 
@@ -89,7 +89,7 @@ To add a form: add an entry to `FORMS`, a one-line `route.js`, and a client form
 
 Components are server components unless the file starts with `"use client"` (forms, popups, navbar, FAQ accordions, pricing toggle, testimonial switcher, Splide carousel).
 
-Popups go through `shared/button/PopupButton.jsx`. It renders a plain button on the server and during hydration and only then the `reactjs-popup` modal, which avoids a hydration mismatch, and it sizes the panel to fit a phone screen. `ContactUsBtn` and `GetStartedNow` are thin wrappers around it. Use it for new popups rather than `Popup` directly.
+Popups go through `shared/button/PopupButton.jsx`. It renders a plain button on the server and during hydration and only then the `reactjs-popup` modal, which avoids a hydration mismatch, and it sizes the panel to fit a phone screen. `ContactUsBtn` and `GetStartedNow` are thin wrappers around it. Use it for new popups rather than `Popup` directly. `closeClassName` recolours the close button when the top of the panel is dark. The open animation for all popups is in `globals.css` (`.popup-overlay`, `.popup-content`).
 
 The navbar is a client component and imports `servicePgData`, so that whole file and its SVG imports are in the client bundle.
 
